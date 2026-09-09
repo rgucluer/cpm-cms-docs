@@ -1,9 +1,9 @@
 ## Install Playwright
 
 ```bash
-cd < workspace-full-path >/payload-app
+$ cd < workspace-full-path >/payload-app
 ```
 
 ```bash
-pnpm exec playwright install
+$ pnpm exec playwright install
 ```

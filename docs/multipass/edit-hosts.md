@@ -1,7 +1,7 @@
 ## Edit /etc/hosts file
-On Developer Pc, add the following rows to the /etc/hosts file with a text editor. You must run the text editor with sudo privileges. virtual-m-ip is the IP we noted before (multipass list).
+On Developer PC, add the following rows to the /etc/hosts file with a text editor. You must run the text editor with sudo privileges. virtual-m-ip is the IP we noted before (multipass list).
 ```bash
-sudo nano /etc/hosts
+$ sudo nano /etc/hosts
 ```
 Add the following rows to the file.
 ```txt

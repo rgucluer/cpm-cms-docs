@@ -3,7 +3,7 @@
 On VPS
 
 ```bash
-docker builder prune
+$ docker builder prune
 ```
 ```bash
 WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N]
@@ -11,7 +11,7 @@ WARNING! This will remove all dangling build cache. Are you sure you want to con
 <kbd>y</kbd> <kbd>ENTER</kbd>
 
 ```bash
-reboot
+$ reboot
 ```
 
 Wait nearly a minute, than ssh to VPS, and continue.
@@ -19,11 +19,11 @@ Wait nearly a minute, than ssh to VPS, and continue.
 ---
 
 ```bash
-cd /
+$ cd /
 ```
 
 ```bash
-ncdu
+$ ncdu
 ```
 
 ncdu ( NCurses Disk Usage ) utility provides easy listing of file and directory sizes
@@ -45,7 +45,7 @@ W: Failed to fetch https://mirror.....  Error writing to file - write (28: No sp
 ```
 
 ```bash
-df -h
+$ df -h
 ```
 ```bash
 ......
@@ -63,35 +63,48 @@ Node related files must not exist in root `/` directory. Delete files like the f
 ---
 
 ```bash
-docker volume list
+$ docker volume list
 ```
 
 Delete unused volumes
 ```bash
-docker volume rm < volume-name >
+$ docker volume rm < volume-name >
 ```
 
 ```bash
-docker ps
+$ docker ps
 ```
 
 Find payload service, copy it's name
 
 ```bash
-docker stop < payload_container_name >
+$ docker stop < payload_container_name >
 ```
 
 Stop Coolify related containers
 ```bash
-docker stop coolify-sentinel
-docker stop coolify
-docker stop coolify-db
-docker stop coolify-realtime
-docker stop coolify-redis
-docker stop < generated_app_id >
-docker stop < generated_app_id >-proxy
-docker stop coolify-proxy
-
+$ docker stop coolify-sentinel
+```
+```bash
+$ docker stop coolify
+```
+```bash
+$ docker stop coolify-db
+```
+```bash
+$ docker stop coolify-realtime
+```
+```bash
+$ docker stop coolify-redis
+```
+```bash
+$ docker stop < generated_app_id >
+```
+```bash
+$ docker stop < generated_app_id >-proxy
+```
+```bash
+$ docker stop coolify-proxy
 ```
 
 ---
@@ -99,13 +112,14 @@ docker stop coolify-proxy
 Delete unused Docker images
 
 ```bash
-docker images
+$ docker images
 ```
 
 ```bash
-docker image rm < image-name >
+$ docker image rm < image-name >
 ```
 
 ---
 
+### Back to [Troubleshooting](../troubleshooting.md)
 

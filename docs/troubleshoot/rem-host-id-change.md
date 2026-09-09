@@ -4,7 +4,7 @@ This can happen after deleting, and recreating virtual machines. The recorded (o
 
 ### Method 1:
 ```bash
-ssh-keygen -f '/home/< user name >/.ssh/known_hosts' -R '< dev-domain-name >'
+$ ssh-keygen -f '/home/< user name >/.ssh/known_hosts' -R '< dev-domain-name >'
 ```
 
 ### Method 2:
@@ -20,11 +20,15 @@ To list current line number in nano hit <kbd>CTRL</kbd> + <kbd>C</kbd>
 
 ### Method 3:
 
-Last resort (not recomended) ; remove all known hosts
+Last resort (not recommended) ; remove all known hosts
 
 ```bash
-rm ~/.ssh/known_hosts
+$ rm ~/.ssh/known_hosts
 ```
+
+--- 
+
+### Back to [Troubleshooting](../troubleshooting.md)
 
 
 

@@ -9,8 +9,7 @@
       - Description: Payload template (website) for Coolify
       - Build Pack: Docker Compose
       - Domains -> Domains for payload:
-        - https://www.my-domain.com,https://my-domain.com
-        - https://www.subdomain.my-domain.com,https://subdomain.my-domain.com
+        - `https://www.my-domain.com,https://my-domain.com`
         - Save
       - Build
         - Base Directory: /
@@ -83,4 +82,5 @@
       - Check & Save
 
 ### Continue with: Deploy Application [payload/publish-payload-cms-vps](../payload/publish-payload-cms-vps.md#deploy--redeploy-payload-application)
+
 

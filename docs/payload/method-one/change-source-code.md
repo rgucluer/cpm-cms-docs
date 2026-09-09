@@ -71,7 +71,7 @@ HOSTNAME='0.0.0.0'
 
 Enter a value for CRON_SECRET, PREVIEW_SECRET
 
-Check DATABASE_URL , if this is not set, set it to Database public URL, Change IP to VM IP
+Check DATABASE_URL , if this is not set, set it to Database public URL, check IP.
 
 ---
 
@@ -88,7 +88,7 @@ Edit < payload-app-full-path >/.gitignore file . Add "*.db" at the end of file .
 < payload-app-full-path >/Dockerfile
 
 Original:
-https://github.com/payloadcms/payload/blob/v3.86.0/templates/website/Dockerfile
+https://github.com/payloadcms/payload/blob/v3.88.0/templates/website/Dockerfile
 
 Changed:
 https://github.com/rgucluer/cpm-cms/blob/main/Dockerfile
@@ -98,7 +98,7 @@ https://github.com/rgucluer/cpm-cms/blob/main/Dockerfile
 < payload-app-full-path >/docker-compose.yml
 
 Original:
-https://github.com/payloadcms/payload/blob/v3.86.0/templates/website/docker-compose.yml
+https://github.com/payloadcms/payload/blob/v3.88.0/templates/website/docker-compose.yml
 
 Changed:
 https://github.com/rgucluer/cpm-cms/blob/main/docker-compose.yml
@@ -117,7 +117,7 @@ package.json
 Our previous actions make the following changes in package.json
 
 Original:
-https://github.com/payloadcms/payload/blob/v3.86.0/templates/website/package.json
+https://github.com/payloadcms/payload/blob/v3.88.0/templates/website/package.json
 
 Changed:
 https://github.com/rgucluer/cpm-cms/blob/main/package.json
@@ -142,7 +142,8 @@ export default config
 
 ---
 
-< payload-app-full-path >/src/payload-css.d.ts
+Create file < payload-app-full-path >/src/payload-css.d.ts
+
 ```typescript
 declare module '@payloadcms/next/css'
 ```
@@ -197,4 +198,4 @@ node server.js
 
 ---
 
-### Continue with: Install npm packages & build the project [payload/method-one/install-npm-packs-build](create-payload-cms-m1#install-npm-packages--build-the-project-payloadmethod-oneinstall-npm-packs-build)
+### Continue with: Install npm packages & build the project [payload/method-one/install-npm-packs-build](create-payload-cms-m1#install-npm-packages--build-the-project-nextjsinstall-npm-packs-build)

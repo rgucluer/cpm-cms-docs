@@ -1,11 +1,11 @@
 ```bash
-cd < payload-app-full-path >
+$ cd < payload-app-full-path >
 ```
 
 ```bash
-pnpm update payload --latest
+$ pnpm update payload --latest
 ```
 
 ```bash
-pnpm update @payloadcms/* --latest  
+$ pnpm update @payloadcms/* --latest  
 ```

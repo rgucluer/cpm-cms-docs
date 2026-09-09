@@ -28,5 +28,8 @@
     - [Implement a Payload CMS with Coolify on a Virtual Private Server](payload/publish-payload-cms-vps.md)
   - Sorry, this is not a proper solution, I did not find the real cause. But starting over solved the issue.
 
+--- 
+
+### Back to [Troubleshooting](../troubleshooting.md)
 
 

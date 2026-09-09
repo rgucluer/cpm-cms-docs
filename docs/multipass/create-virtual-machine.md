@@ -59,9 +59,9 @@ users:
     homedir: /root
     shell: /bin/bash
     lock_passwd: true
-    # Enter the public ssh key below. Copy value from ~/.ssh/< vm-coolify-rootkey >.pub
+    # Enter the public ssh key below. Copy value from ~/.ssh/< vm-root-key >.pub
     ssh_authorized_keys:
-    - "ssh-ed25519 Enter_your_< vm-coolify-rootkey >.pub_content_inside_quotes root"
+    - "ssh-ed25519 Enter_your_< vm-root-key >.pub_content_inside_quotes root"
 
 # https://cloudinit.readthedocs.io/en/latest/reference/modules.html#locale
 locale: false
@@ -94,25 +94,23 @@ Be sure to change values; fqdn, users.vmuser.ssh_authorized_keys, users.root.ssh
 ### Create the Virtual Machine
 
 ```bash
-cd < cpm-cms-docs >/multipass/cloud-init
+$ cd < cpm-cms-docs >/multipass/cloud-init
 ```
 
 < vm-name > : coolvm
 
 ```bash
-multipass launch 24.04 --name coolvm --cpus 2 --disk 40G --memory 8G --cloud-init cloud-config.yaml
+$ multipass launch 24.04 --name coolvm --cpus 2 --disk 40G --memory 8G --cloud-init cloud-config.yaml
 ```
-This will take some time. Also may give an error, "launch failed: The following errors occurred:
+Set cpus, disk, memory according to your setup. Launch will take some time.  Also may give an error, "launch failed: The following errors occurred:
 timed out waiting for initialization to complete", but still work.
 
 ```bash
-multipass list
+$ multipass list
 ```
 Note the IP address in the output ( IPv4 ) . We will use it in the following steps. It takes some time for VM to start. If VM state is "Restarting" then wait a few seconds, and run the command again.
 
 ---
 
 ### Continue with, Edit /etc/hosts file on Developer PC [multipass/install-multipass-create-vm](install-multipass-create-vm.md#edit-etchosts-file-on-developer-pc-multipassedit-hosts)
-
----
 

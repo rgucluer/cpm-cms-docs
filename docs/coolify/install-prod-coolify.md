@@ -6,11 +6,11 @@ https://coolify.io/docs/get-started/installation#quick-installation-recommended
 
 ssh to the Virtual Private Server
 ```bash
-ssh root@< my-server.com > -p < ssh-port >
+$ ssh root@< my-server.com > -p < ssh-port >
 ```
 
 ```bash
-nano /etc/ssh/sshd_config
+$ nano /etc/ssh/sshd_config
 ```
 
 Ensure these settings are present:
@@ -23,7 +23,7 @@ Save & Exit
 
 Restart SSH Service
 ```bash
-systemctl restart ssh
+$ systemctl restart ssh
 ```
 
 Update system packages, and restart if necassary.
@@ -31,11 +31,11 @@ Update system packages, and restart if necassary.
 Run Installation Command
 
 ```bash
-cd ~
+$ cd ~
 ```
 
 ```bash
-curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
+$ curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 ```
 
 Wait the install process . 

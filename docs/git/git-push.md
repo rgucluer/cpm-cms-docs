@@ -1,25 +1,32 @@
 ## git push code to GitHub repository
 
 ```bash
-cd < workspace-full-path >/payload-app
+$ cd < workspace-full-path >/payload-app
 ```
 
 ```bash
-git status
+$ git status
 ```
 
 ```bash
-git add .
+$ git add .
 ```
 
 ```bash
-git commit
+$ git commit
 ```
 
 Enter commit message. Save & exit.
 
+
+Push to Development branch
 ```bash
-git push origin main
+$ git push origin dev
 ```
 
-Back to [publish-payload-app.md](../payload/publish-payload-app.md#git-push-code-to-github-repository).
+Push to Production branch
+```bash
+$ git push origin main
+```
+
+### Back to [publish-payload-app.md](../payload/publish-payload-app.md#git-push-code-to-github-repository).

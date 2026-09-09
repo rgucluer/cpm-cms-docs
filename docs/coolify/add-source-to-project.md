@@ -18,4 +18,6 @@
               - < Coolify Application Name >
             - Save
 
+---
+
 ## Continue with : Configure the Payload Project [coolify/configure-payload-dev](../payload/publish-payload-app.md#configure-the-payload-project-coolifyconfigure-payload-dev)

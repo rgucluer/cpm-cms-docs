@@ -80,6 +80,9 @@ const nextConfig: NextConfig = {
 export default withPayload(nextConfig, { devBundleServerPackages: false })
 
 ```
+--- 
+
+### Back to [Troubleshooting](../troubleshooting.md)
 
 ---
 

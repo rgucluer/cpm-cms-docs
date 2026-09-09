@@ -1,11 +1,11 @@
 # Create a snapshot of the virtual machine
 
 ```bash
-multipass stop coolvm
+$ multipass stop coolvm
 ```
 
 ```bash
-multipass snapshot coolvm
+$ multipass snapshot coolvm
 ```
 
 ---

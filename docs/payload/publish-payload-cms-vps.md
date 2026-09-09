@@ -29,19 +29,19 @@ Commit all changes.
 Merge dev branch to main branch
 
 ```bash
-cd < workspace-full-path >/payload-app
+$ cd < workspace-full-path >/payload-app
 ```
 
 ```bash
-git branch
+$ git branch
 ```
 
 ```bash
-git checkout main
+$ git checkout main
 ```
 
 ```bash
-git merge --squash dev
+$ git merge --squash dev
 ```
 
 Fix any conflicts.
@@ -49,21 +49,21 @@ Fix any conflicts.
 Commit and push your changes to Git repo
 
 ```bash
-git commit
+$ git commit
 ```
 
 ```bash
-git push origin main
+$ git push origin main
 ```
 
 Delete already merged dev branch
 ```bash
-git branch -d dev
+$ git branch -d dev
 ```
 
 Delete dev branch on remote
 ```bash
-git push origin --delete dev
+$ git push origin --delete dev
 ```
 
 ## Coolify - Add a new Source ( Virtual Private Server ) [coolify/add-new-source-vps](../coolify/add-new-source-vps.md)
@@ -109,9 +109,9 @@ git push origin --delete dev
 
 ---
 
-### Production Environment: [production](../production.md#production-environment)
-
 ### Back to [README](../../README.md)
+
+### Daily Production Operations [production](../production.md#daily-operations-of-production-environment-daily-prod)
 
 ## References
 - https://github.com/coollabsio/coolify-examples/tree/v4.x

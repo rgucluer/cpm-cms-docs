@@ -3,28 +3,28 @@
 ## Add ssh keys to ssh agent 
 
 ```bash
-ssh-add ~/.ssh/< vps-root-key >
+$ ssh-add ~/.ssh/< vps-root-key >
 ```
 
 ```bash
-ssh-add ~/.ssh/< github-user-key >
+$ ssh-add ~/.ssh/< github-user-key >
 ```
 
 ## ssh to VPS
 ```bash
-ssh root@< vps-ip-address > -p < ssh-port >
+$ ssh root@< vps-ip-address > -p < ssh-port >
 ```
 
 ## Update apt packages
 On VPS
 
 ```bash
-apt update
+$ apt update
 ```
 
 If there are packages to upgrade:
 ```bash
-apt upgrade
+$ apt upgrade
 ```
 
 Disconnect
@@ -35,22 +35,22 @@ After completing [development](daily-dev.md), let's see production steps
 
 On Development PC. Switch to main branch
 ```bash
-git checkout main
+$ git checkout main
 ```
 
 Merge dev branch to main branch. ( Up to date branch is dev branch. )
 ```bash
-git merge --squash dev
+$ git merge --squash dev
 ```
 
 ## Commit and push your changes to Git repo
 
 ```bash
-git commit
+$ git commit
 ```
 
 ```bash
-git push origin main
+$ git push origin main
 ```
 
 ## Stop & Deploy on Virtual Private Server
@@ -75,19 +75,18 @@ git push origin main
           - Open https://www.< prod-domain-name >
           - Home page renders with images and default theme
 
-## Sync dev branch to current state of main branch
+## Delete dev branch
 
 Delete already merged local dev branch
 ```bash
-git branch -d dev
+$ git branch -d dev
 ```
 
 To force delete we can use -D option
 
-Create dev branch
-
+Delete dev branch on remote
 ```bash
-git switch -c dev
+$ git push origin --delete dev
 ```
 
 We can continue to daily-dev
@@ -95,5 +94,4 @@ We can continue to daily-dev
 ---
 
 ### [Back to README](../README.md)
-
 

@@ -6,7 +6,7 @@
     - Copy all content of Public key
     - On Virtual machine as root user
       ```bash
-      nano /root/.ssh/authorized_keys
+      $ nano /root/.ssh/authorized_keys
       ```
       - Paste private key at the end of the file. Save & exit
     - Back to Coolify New Private Key Form

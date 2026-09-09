@@ -36,7 +36,7 @@ Visit `https://coolify.< dev-domain-name >`
     - App Name: < github-app-name-vm >
     - Save
 
-#### Continue with : Add Source to the Project [coolify/add-source-to-project](../payload/publish-payload-app.md#add-source-to-the-project-coolifyadd-source-to-project)
+### Continue with : Add Source to the Project [coolify/add-source-to-project](../payload/publish-payload-app.md#add-source-to-the-project-coolifyadd-source-to-project)
 
 ---
 

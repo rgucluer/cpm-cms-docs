@@ -4,7 +4,7 @@ On VPS .
 
 https://coolify.io/docs/get-started/uninstallation
 
-- Using Coolify Web UI stop all projects' containers. 
+- Using Coolify Web UI, stop all projects' containers. 
 - Stop database container
 - ssh to VPS
 
@@ -12,22 +12,22 @@ https://coolify.io/docs/get-started/uninstallation
 
 List running containers:
 ```bash
-docker ps
+$ docker ps
 ```
 
 Stop containers
 ```bash
-docker stop -t 0 coolify coolify-realtime coolify-db coolify-redis coolify-proxy coolify-sentinel
+$ docker stop -t 0 coolify coolify-realtime coolify-db coolify-redis coolify-proxy coolify-sentinel
 ```
 
 List all containers
 ```bash
-docker container ls -a
+$ docker container ls -a
 ```
 
 Remove containers
 ```bash
-docker rm coolify coolify-realtime coolify-db coolify-redis coolify-proxy coolify-sentinel
+$ docker rm coolify coolify-realtime coolify-db coolify-redis coolify-proxy coolify-sentinel
 ```
 
 2. Remove Docker Volumes
@@ -35,7 +35,7 @@ docker rm coolify coolify-realtime coolify-db coolify-redis coolify-proxy coolif
 `docker volume ls` list volumes.
 
 ```bash
-docker volume rm coolify-db coolify-redis
+$ docker volume rm coolify-db coolify-redis
 ```
 Follow the list, and delete related volumes using the command as above.
 
@@ -43,24 +43,24 @@ Follow the list, and delete related volumes using the command as above.
 3. Remove Docker Network
 
 ```bash
-docker network rm coolify
+$ docker network rm coolify
 ```
 
 4. Delete Coolify Data Directory
 
 ```bash
-rm -rf /data/coolify
+$ rm -rf /data/coolify
 ```
 
 5. Remove Docker Images
 
 List images
 ```bash
-docker images
+$ docker images
 ```
 Remove image
 ```bash
-docker rmi traefik:v3.1
+$ docker rmi traefik:v3.1
 ```
 
 Similarly remove other images.
@@ -70,4 +70,4 @@ Coolify Successfully Uninstalled .
 
 ---
 
-### [Back to README](../README.md)
+### Back to [README](../../README.md)

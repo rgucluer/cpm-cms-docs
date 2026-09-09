@@ -2,20 +2,20 @@
 
 #### Install Ubuntu, Debian, PopOS
 ```bash
-sudo apt install nano curl python3-pip snapd
+$ sudo apt install nano curl python3-pip snapd
 ```
 
 ### Install Multipass
 ```bash
-sudo snap install multipass
+$ sudo snap install multipass
 ```
 
 ```bash
-sudo systemctl restart snapd
+$ sudo systemctl restart snapd
 ```
 
 ```bash
-sudo systemctl daemon-reload
+$ sudo systemctl daemon-reload
 ```
 
 - Add the directory to your shell profile

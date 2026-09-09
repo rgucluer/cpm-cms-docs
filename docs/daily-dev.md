@@ -2,25 +2,26 @@
 
 After finishing initial development, and production environment setup, we use the development environment daily as follows.
 
-
 ## Add ssh keys to ssh agent 
 
 ```bash
-ssh-add ~/.ssh/< vm-user-key >
+$ ssh-add ~/.ssh/< vm-user-key >
 ```
 
 ```bash
-ssh-add ~/.ssh/< github-user-key > 
+$ ssh-add ~/.ssh/< vm-root-key >
 ```
 
-Open a second terminal, do those above. Use one to ssh to VM/VPS, the other for local operations.
+```bash
+$ ssh-add ~/.ssh/< github-user-key > 
+```
 
 ## Start Virtual Machine
 ```bash
-multipass start coolvm
+$ multipass start coolvm
 ```
 ```bash
-multipass list
+$ multipass list
 ```
 
 Note the IPv4 for later use .
@@ -44,118 +45,249 @@ Changes for IP
 10.9.172.90 devserver1.my-domain.com
 10.9.172.90 devserver1
 ```
+
 ## ssh to Virtual Machine
 Me must have the ability to ssh to the Virtual Machine with root user. This is necassary for Coolify.
 
 ```bash
-ssh root@< virtual-m-ip >
+$ ssh root@< virtual-m-ip >
 ```
 or
 ```bash
-ssh root@devserver1.my-domain.com
+$ ssh root@devserver1.my-domain.com
 ```
 ## Update apt packages
 ```bash
-apt update
+$ apt update
 ```
 
 If there are packages to upgrade:
 ```bash
-apt upgrade
+$ apt upgrade
 ```
 
 Reboot if necessary.
+
+Disconnect
 
 ## Open Coolify Web Interface
 Open Browser: http://`< virtual-m-ip >`:8000/
 
 If you finished domain & TLS setting properly you can use:
 
-https://coolify.devserver1.my-domain.com
+`https://coolify.devserver1.my-domain.com`
 
-Check https://traefik.devserver1.my-domain.com/ping
-Check https://traefik.devserver1.my-domain.com/dashboard/
-Check https://www.devserver1.my-domain.com
-Check https://www.devserver1.my-domain.com/admin
+Check `https://traefik.devserver1.my-domain.com/ping`
+
+Check `https://traefik.devserver1.my-domain.com/dashboard/`
+
+Check `https://www.devserver1.my-domain.com`
+
+Check `https://www.devserver1.my-domain.com/admin`
 
 ## Development steps
-- git-repo-url : https://github.com/< github-username >/< github-app-name >
-  - Or other git providers
-- payload-app-full-path : /home/< local-user-name >/< local-workspace >/< payload-app-directory >
-```bash
-cd < payload-app-full-path >
-```
-```bash
-git config list
-```
-```bash
-git status
-```
-Commit or revert any changes, and make status "nothing to commit, working tree clean".
 
 ```bash
-git branch --show-current
+$ cd < payload-app-full-path >
+```
+```bash
+$ git config --list
+```
+```bash
+$ git status
+```
+
+---
+
+Commit or revert any changes, and make status "nothing to commit, working tree clean".
+
+---
+
+```bash
+$ git branch --show-current
 ```
 If it is not dev, switch to dev branch
 
 ```bash
-git switch dev
+$ git switch dev
 ```
 
 If dev branch does not exist, create one:
 ```bash
-git switch -c dev
+$ git switch -c dev
 ```
 
+---
+
+### Update Payload CMS version if a new version exists
+
 ```bash
-git branch --show-current
+$ cd < payload-app-full-path >
 ```
 
 - Stop Payload service in VM
 
-- Make changes you see fit for your application.
-- Check locally,
-  - Mongo URL (public) must be enabled, and DATABASE_URL must be set in .env file.
-  - MongoDB service is running
-  ```bash
-  cd < payload-app-full-path >
-  ```
-  - .env file content must be similar to VM Payload CMS Environment Variables
-  
-  ```bash
-  pnpm install
-  ```
-  ```bash
-  pnpm build
-  ```
-  - Copy < payload-app-full-path >/public into < payload-app-full-path >/.next/standalone
-  - Copy < payload-app-full-path >/.next/static into < payload-app-full-path >/.next/standalone/.next
-  ```bash
-  node .next/standalone/server.js
-  ```
-  - Open a web browser, navigate to http://localhost:3000
-  - This renders the homepage of Payload.
-  - ```CTRL``` + ```C``` on terminal to stop the service
-
-    
-
-#### git commit
 ```bash
-git add .
+$ pnpm update payload --latest
+```
+
+```bash
+$ pnpm update @payloadcms/* --latest  
+```
+
+```bash
+"@types/node@*" was updated to 22.19.9, not 26.1.2
+```
+
+Select a proper Node version ,  v22.23.2   (Latest LTS: Jod)
+
+```bash
+$ nvm install 22
+```
+
+```bash
+$ nvm use 22
+```
+
+```bash
+$ nvm alias default 22
+```
+
+```bash
+$ corepack enable
+```
+
+```bash
+$ corepack enable pnpm && corepack use pnpm@latest-11
+```
+
+```bash
+$ pnpm update payload --latest
+```
+
+```bash
+$ pnpm update @payloadcms/* --latest  
+```
+
+---
+
+### Check version of the following
+- Node docker image
+  - Check the version of the Docker image in Dockerfile, update if necessary
+  ```Dockerfile
+  # .....
+  ARG NODE_VERSION=22.23.2-alpine
+  # .....
+  ```
+  - Node.js Stable version
+    - https://nodejs.org/en/download
+    - Select v22 LTS
+    - v22.23.2
+  - A suitable tag for NODE_VERSION
+    - https://hub.docker.com/_/node
+    - 22.23.2-alpine
+
+
+- Check Docker image version in docker-compose.yml, change if necessary.
+```yaml
+services:
+  payload:
+    # .....
+    image: custom-payload-website:3.87.1-build.1
+```
+
+- Check version in package.json, bump up version if necessary.
+```javascript
+{
+  "name": "personal-blog",
+  "version": "0.2.14",
+.....
+}
+```
+
+### Local Development Mode
+- Make changes to switch to Local Development Mode
+  - Stop Payload service in VM
+  - Mongo URL (public) must be enabled, and DATABASE_URL must be set in .env file.
+    - MongoDB service is running in VM
+  - .env file content must be similar to VM Payload CMS Environment Variables
+    - But set NEXT_PUBLIC_SERVER_URL=http://localhost:3000
+  - next.config.ts  comment out output setting
+    ```typescript
+    // output: 'standalone',
+    ```
+- Run server
+```bash
+$ cd < payload-app-full-path >
+```
+
+```bash
+$ pnpm install
+```
+
+```bash
+$ pnpm dev
+```
+
+- Open a web browser, navigate to http://localhost:3000
+- This renders the homepage of Payload with/without images.
+- Open http://localhost:3000/admin
+  - Login
+  - Click "Seed your database"
+  - Wait seeding to finish.
+  - Open http://localhost:3000
+  - This renders the homepage of Payload with images.
+- Make changes, check results.
+- <kbd>CTRL</kbd> + <kbd>C</kbd> on terminal to stop the service
+
+### Local Production Mode
+- Make changes to switch to Local Production Mode
+  - next.config.ts  uncomment output setting
+  ```typescript
+  output: 'standalone',
+  ```
+
+```bash
+$ pnpm install
+```
+
+```bash
+$ pnpm build
+```
+
+- Copy < payload-app-full-path >/public into < payload-app-full-path >/.next/standalone
+- Copy < payload-app-full-path >/.next/static into < payload-app-full-path >/.next/standalone/.next
+```bash
+$ node .next/standalone/server.js
+```
+
+- Open a web browser, navigate to http://localhost:3000
+- This renders the homepage of Payload with/without images.
+- Open http://localhost:3000/admin
+  - Login
+  - Click "Seed your database"
+  - Wait seeding to finish.
+  - Open http://localhost:3000
+  - This renders the homepage of Payload with images.
+- <kbd>CTRL</kbd> + <kbd>C</kbd> on terminal to stop the service
+
+#### Commit changes
+```bash
+$ git add .
 ```
 ```bash
-git commit
+$ git commit
 ```
 Enter your message, save & exit
 
 #### git push
 ```bash
-git push origin dev
+$ git push origin dev
 ```
 
 #### Redeploy on VM
-- Coolify UI on VM (https://coolify.devserver1.my-domain.com)
-  - Project -> < coolify-project-name > -> payload 
+- Coolify UI on VM (`https://coolify.devserver1.my-domain.com`)
+  - Project -> < coolify-project-name > -> payload
     - Stop -> Check "Run Docker Clean ..." -> Continue -> Confirm
       - Wait, see the red "Exited" label
     - Click "Reload Compose file"
@@ -171,21 +303,19 @@ git push origin dev
         - Open https://www.< dev-domain-name >
         - Home page renders with images and default theme
 
-
 ### Update documentation
 - Update documentation about changes.
 
 ---
 
-### Continue to [daily-prod](daily-prod.md#add-ssh-keys-to-ssh-agent) if everything is OK.
+### Back to [README](../README.md)
+
+---
+
+References:
+- https://payloadcms.com/
+- https://payloadcms.com/docs/getting-started/installation
 
 ---
 
 ### TODO: Add tests
-
-References:
-- https://payloadcms.com/
-
----
-
-### [Back to README](../README.md)

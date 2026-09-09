@@ -37,7 +37,7 @@ ICMP    ICMP  Any IPv4, Any IPv6
 ### Set Coolify Domain
 
 - Coolify Web UI -> Settings -> Configuration -> General
-  - Domain: https://coolify.my-domain.com
+  - Domain: `https://coolify.my-domain.com`
   - Name: coolify-vps
   - Instance Timezone: UTC
   - Do not change Instance's Public IPv4
@@ -48,7 +48,7 @@ ICMP    ICMP  Any IPv4, Any IPv6
   - Servers -> localhost -> Configuration -> General
     - Name: < servername >  (initial value: localhost)
       - server1
-    - Wildcard Domain: https://my-domain.com
+    - Wildcard Domain: `https://my-domain.com`
     - IP Address/Domain: host.docker.internal
     - User: root
     - Port: < vps-ssh-port >
@@ -61,7 +61,7 @@ ICMP    ICMP  Any IPv4, Any IPv6
 ### Setup Sentinel for the Virtual Private Server
 - Servers -> < servername > -> Sentinel
   - Coolify URL
-    - http://coolify.my-domain.com
+    - `http://coolify.my-domain.com`
     - Sentinel Enabled (OK if Disable Sentinel buton is visible)
   - Save
 
@@ -80,7 +80,7 @@ ICMP    ICMP  Any IPv4, Any IPv6
 
 List the timezones
 ```bash
-timedatectl list-timezones
+$ timedatectl list-timezones
 ```
 Navigate with up,down,PgUp,PgDown. Note or copy your selection. Press <kbd>q</kbd> to exit
 
@@ -105,15 +105,15 @@ https://coolify.io/docs/knowledge-base/proxy/traefik/basic-auth#how-to-generate-
 
 On Developer PC
 ```bash
-cd ~
+$ cd ~
 ```
 
 ```bash
-sudo apt install apache2-utils
+$ sudo apt install apache2-utils
 ```
 
 ```bash
-htpasswd users.txt traefikuser
+$ htpasswd users.txt traefikuser
 ```
 
 Enter a password you choose twice. This will save your traefik user name and encrypted password to user.txt file. Open the file and copy the row you see. We will enter it below as `Traefik Dynamic Configuration` value for `traefik.http.middlewares.traefik-basic-auth.basicauth.users` in single quotes .
@@ -221,7 +221,7 @@ http:
       basicAuth:
         realm: traefik-dashboard
         users:
-          - < traefik-user >:< traefik-enc-password >
+          - < traefik-user >:< traefik-encrypted-password >
     content-type:
       contenttype: true
     gzip:

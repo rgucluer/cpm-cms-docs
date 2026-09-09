@@ -7,7 +7,7 @@
         - Name: < domain-name >
         - Region: Choose nearest to you
         - Add domain
-          - Read Fill in your DNS Records section, and set your DNS records according to the document.
+          - Read from Resend page, then got to you DNS management page, and set your DNS records according to the document. It can change according to DNS provider.
             - DKIM
           - Enable Sending (Green Enabled)
             - SPF
@@ -26,25 +26,32 @@
           - Click copy icon, and store the API key in a safe place
           - After you store the API key to a safe place Click Done
 
-- Coolify Settings -> Transactional Email
+- Coolify Settings -> Manage -> Transactional Email
   - From Name: John Doe
   - From Address: info@< domain-name >
   - Resend
     - API Key: Enter the API Key we created at the previous step
-    - Check Enabled
-    - Save
-  - Save
-
-- Click Send Test Email
-  - Enter Recipient address and hit Send Email
+    - Resend delivery: Enabled
+    - Click Send Test Email
+      - Enter Recipient address and hit Send Email
+        - Error: Undefined array key "name"
 
 - Coolify UI -> Notifications -> Email
   - Check: Use system wide (transactional) email settings
   - Notification Settings:
     - Check notifications you want. 
       - (Don't forget!; Resend (free version) has limited resources.)
-    - Save
+    - Make a change in Notification events
+      - This triggers a save event
+    - Click Send Test Email
+      - Enter Recipient address and hit Send Email
+        - Error: Undefined array key "name"
 
 ---
 
 ### Continue with : Create a snapshot of the virtual machine [coolify/create-snapshot.md](../install-cpm-cms-dev.md#create-a-snapshot-of-the-virtual-machine-coolifycreate-snapshot)
+
+---
+
+### References
+- https://resend.com/docs/dashboard/domains/manage-domains

@@ -3,30 +3,30 @@
 **Check total log directory size**
 
 ```bash
-sudo du -sh /var/log
+$ sudo du -sh /var/log
 ```
 
 **List the log files**
 
 ```bash
-sudo du -sh /var/log/* | sort -hr | head -10
+$ sudo du -sh /var/log/* | sort -hr | head -10
 ```
 
 ## Configure Log Rotation
 
 Main logrotate configuration
 ```bash
-sudo cat /etc/logrotate.conf
+$ sudo cat /etc/logrotate.conf
 ```
 
 List application-specific rotation rules
 ```bash
-sudo ls -la /etc/logrotate.d/
+$ sudo ls -la /etc/logrotate.d/
 ```
 
 Edit global settings
 ```bash
-sudo nano /etc/logrotate.conf
+$ sudo nano /etc/logrotate.conf
 ```
 
 ```bash
@@ -43,7 +43,7 @@ include /etc/logrotate.d
 ## Clear system logs
 Clear all journal logs older than a specific time period.
 ```bash
-sudo journalctl --vacuum-time=7d
+$ sudo journalctl --vacuum-time=7d
 ```
 
 ## Configure persistent journal size limits
@@ -54,7 +54,7 @@ mkdir /etc/systemd/journald.conf.d/
 cp /etc/systemd/journald.conf /etc/systemd/journald.conf.d/
 
 ```bash
-nano /etc/systemd/journald.conf.d/journald.conf
+$ nano /etc/systemd/journald.conf.d/journald.conf
 ```
 
 ```ini
@@ -65,7 +65,9 @@ SystemMaxFileSize=1G
 
 Save & Exit
 
-sudo systemctl restart systemd-journald
+```bash
+$ sudo systemctl restart systemd-journald
+```
 
 
 ## References

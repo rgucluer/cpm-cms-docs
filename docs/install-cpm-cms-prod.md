@@ -4,7 +4,7 @@ We already created a git repository. We will use it.
 
 ### Initial Setup of a Virtual Private Server [production/initial_setup](production/initial_setup.md)
 
-### Set swap [set_swap](set_swap.md)
+### Set swap [set-swap](set-swap.md)
 
 ### Install & run Coolify on a Virtual Private Server [coolify/install-prod-coolify](coolify/install-prod-coolify.md)
 - Backup your /data/coolify/source/.env file on the VPS to a safe place

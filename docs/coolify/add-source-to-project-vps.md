@@ -19,5 +19,5 @@
               - < coolify-application-name >
             - Save
 
-### Continue with : Configure the Payload Project [coolify/configure-payload-vps](../payload/publish-payload-cms-vps.md#configure-the-payload-project-vps)
+### Continue with : Configure the Payload Project [coolify/configure-payload-vps](../payload/publish-payload-cms-vps.md#configure-the-payload-project-vps-coolifyconfigure-payload-vps)
 

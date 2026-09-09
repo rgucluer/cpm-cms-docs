@@ -9,24 +9,19 @@ $ cd < workspace-full-path >
 Check a directory does not exist with the same name as the repository name.
 
 ```bash
-$ git clone https://github.com/rgucluer/cpm-cms.git
-```
-
-```bash
-$ mv cpm-cms payload-app
+$ git clone https://github.com/rgucluer/cpm-cms.git payload-app
 ```
 
 ```bash
 $ cd payload-app
 ```
 
-
 ```bash
 $ cp .env.example .env
 ```
 
 - Edit .env file
-  - NODE_OPTIONS="--no-deprecation --max-old-space-size=3072"
+  - NODE_OPTIONS="--no-deprecation --max-old-space-size=2048"
   - DATABASE_URL= Get value from Coolify -> Projects -> cpm-cms -> mongodb-payload
     - Configuration -> General -> Network -> Mongo URL(public)
     - Reveal, and copy value, paste into .env file as value of DATABASE_URL

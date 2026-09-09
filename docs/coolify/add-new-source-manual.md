@@ -45,7 +45,7 @@
         - Name: github-app-cpm-cms
         - Private Key: Copy content of the private key(.pem file) on previous step and paste it here.
         - Form will fill the Public Key value itself. 
-        - Save
+        - Continue
 
 - Coolify Web UI -> Sources -> GitHub App :
   - Take note of Source ID
@@ -60,6 +60,7 @@
     - https://`< dev-domain-name >`/webhooks/source/github/install?source=`< Source ID >`
 
 - Coolify Web UI -> Sources -> GitHub App Page
+  - First Save, and refresh page, then continue
   - App Name: cpm-cms
   - HTML Url: https://github.com
   - API Url: https://api.github.com
@@ -76,10 +77,12 @@
   - Webhook Secret: `< Enter GitHub Webhook Secret here >`
     - If you do not know the Webhook Secret, you can change the secret. But in that case you must update existing integrations.
   - Save
+
+- Coolify Web UI -> Sources -> GitHub App Page
   - Set Private Key
     - You must add the private key created on GitHub to Coolify Keys && Tokens section first, then select this key . 
     - Private Key: Select from list: `< coolify-github-private-ssh-key-name >`
-      - If you can not see the key in select box, Save, refresh the page
+      - If you can not see the key in select box, Save, refresh the page, again fill the values.
   - Save
   - Click Sync Name
     - "GitHub App name and SSH key name synchronized successfully."
@@ -91,3 +94,7 @@
               - `We couldn't deliver this payload: tls: failed to verify certificate: x509: certificate is valid for < something >, not coolify.< dev-domain-name >`
         - Change the private key you added to GitHub App on Coolify 
           - With the right private key, this error does not occur.
+
+---
+
+### Continue with : Add Source to the Project [coolify/add-source-to-project](../payload/publish-payload-app.md#add-source-to-the-project-coolifyadd-source-to-project)

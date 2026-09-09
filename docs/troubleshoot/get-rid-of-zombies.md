@@ -14,12 +14,12 @@ top application also show zombie process count.
 
 - List zombie processes on VPS
 ```bash
-ps aux | grep 'Z'
+$ ps aux | grep 'Z'
 ```
 
 Find parent of a process
 ```bash
-pstree -p -s < process_id >
+$ pstree -p -s < process_id >
 ```
 
 ```bash
@@ -27,7 +27,7 @@ systemd(1)───containerd-shim(33244)───traefik(33269)───ssl_cli
 ```
 
 ```bash
-sudo journalctl -u ssh
+$ sudo journalctl -u ssh
 ```
 
 -Lots of connections from 10.0.1.6. This IP in my situation points to coolify container.
@@ -46,7 +46,7 @@ ClientAliveCountMax 3
 ```
   
 ```bash
-sudo systemctl restart ssh
+$ sudo systemctl restart ssh
 ```
 
 https://github.com/coollabsio/coolify/issues/4769
@@ -65,7 +65,7 @@ https://github.com/coollabsio/coolify/issues/4769
 ### Add init option to coolify service 
 - ssh to VPS
 ```bash
-cd /data/coolify/source
+$ cd /data/coolify/source
 ```
 
 - docker-compose.yml
@@ -108,4 +108,6 @@ Host *
 
 Revert back
 
----
+--- 
+
+### Back to [Troubleshooting](../troubleshooting.md)

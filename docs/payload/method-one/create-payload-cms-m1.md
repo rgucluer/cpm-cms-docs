@@ -11,14 +11,15 @@ If you are creating a new Payload CMS application, and did not committed to a gi
 
 ### Create a new private respository on GitHub [External: Github creating-a-new-repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) 
 
-### git push to main branch [payload/method-one/git-push-to-main-branch.md](git-push-to-main-branch.md)
+### git push to main branch [payload/method-one/git-push-to-main-branch](git-push-to-main-branch.md)
 
-### git push to dev branch [payload/method-one/git-push-to-dev-branch.md](git-push-to-dev-branch.md)
+### git push to dev branch [payload/method-one/git-push-to-dev-branch](git-push-to-dev-branch.md)
 
 ---
 
 ## Continue with : Coolify - Add a new Source ( GitHub App ) too Coolify [coolify/add-new-source](../publish-payload-app.md#add-a-new-source--github-app--to-coolify-coolifyadd-new-source)
 
 ---
-### References
+
+### References:
 - We use the website Payload CMS template: https://github.com/payloadcms/payload/tree/main/templates/website

@@ -2,34 +2,29 @@
 
 - Coolify UI -> Projects -> cpm-cms (production) 
   - Resources
-    - +Add Resource (or +New )
+    - +New Resource
     - Databases
-      - Mongo DB 
-          - Configuration:
+      - Mongo DB
+        - Click Deploy
+          - Database details:
             - Name: mongodb-payload
-            - Proxy
-              - Public Port: 27017
-            - Save
+            - Public access
+              - Access: Public through TCP proxy
+                - Public port: 27017
+            - Save changes
           - Resource Limits
-            - Number of CPUs: 0.25
-            - CPU Weight: 256
-            - Limit Memory:
-              - Soft Memory Limit: 1g
+            - CPU
+              - CPU limit: 0.25
+              - CPU Weight: 256
+            - Memory:
+              - Memory reservation: 1g
+              - Memory Limit: 1g
+              - Maximum and Swap Limit: 1g
               - Swappiness: 1
-              - Maximum Memory Limit: 1g
-              - Maximum Swap Limit: 1g
-            - Save
-        - Start/Restart
-          - Close "Database Startup" form after "Database started." message
-          - Check for green Running (healthy) label
-          - Save
-        - Coolify UI -> Projects -> cpm-cms (production) 
-          - mongodb-payload
-            - Configuration - General
-              - Check : Proxy: Make it publicly available
-                - Wait
-              - Save
-              - We will use Mongo URL (public) in later steps.
+            - Save changes
+          - Start/Restart
+            - Close "Database Startup" form after "Database started." message
+            - Check for Running(green) label on top
 
 ---
 
@@ -39,18 +34,20 @@
 
 ## Optional: Install MongoDB Compass (Debian based)
 
+On Developer PC
+
 https://www.mongodb.com/docs/compass/install/?operating-system=linux&package-type=.deb
 
 ```bash
-wget https://downloads.mongodb.com/compass/mongodb-compass_1.49.6_amd64.deb
+$ wget https://downloads.mongodb.com/compass/mongodb-compass_1.49.6_amd64.deb
 ```
 
 ```bash
-sudo dpkg -i mongodb-compass_1.49.6_amd64.deb
+$ sudo dpkg -i mongodb-compass_1.49.6_amd64.deb
 ```
 
 ```bash
-mongodb-compass
+$ mongodb-compass
 ```
 
 ### Create new connection

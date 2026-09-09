@@ -1,8 +1,7 @@
 ## Test Virtual Machine ssh login with domain name
 
-
 ```bash
-ssh root@< dev-domain-name >
+$ ssh root@< dev-domain-name >
 ``` 
 
 Will ask "Are you sure you want to continue connecting (yes/no/[fingerprint])?" , write  "yes" and press <kbd>ENTER</kbd> .
@@ -17,7 +16,7 @@ Now, we are back in Controller PC .
 Do the same thing for vmuser
 
 ```bash
-ssh vmuser@< dev-domain-name >
+$ ssh vmuser@< dev-domain-name >
 ```
 
 Now, we are in the Virtual Machine. To exit from ssh session, press <kbd>CTRL</kbd>+<kbd>D</kbd>.
@@ -29,5 +28,5 @@ Now, we are in the Virtual Machine. To exit from ssh session, press <kbd>CTRL</k
 ---
 
 ### Troubleshooting:
-- [Permission denied (publickey)](../troubleshoot//ssh-permission-denied-pub-key.md)
+- [Permission denied (publickey)](../troubleshoot/ssh-permission-denied-pub-key.md)
 - [Remote host id changed](../troubleshoot/rem-host-id-change.md)

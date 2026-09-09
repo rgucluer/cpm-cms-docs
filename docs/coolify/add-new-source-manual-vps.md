@@ -3,7 +3,7 @@
 #### How to get GitHub App information
 
 - Open your GitHub Account
-  - Open your private git repository
+  - Open your git repository
   - Settings
     - Integrations -> GitHub Apps (Bottom of Left Menu)
       - `< my-github-app >` -> Configure ( Hover over button and get the link)
@@ -94,5 +94,7 @@
   - Click Sync Name
     - "GitHub App name and SSH key name synchronized successfully."
 
-### Continue with [Add Source to the Project](../coolify/add-source-to-project-vps.md)
+---
+
+### Continue with [Add Source to the Project](../payload/publish-payload-cms-vps.md#add-source-to-the-project-vps-coolifyadd-source-to-project-vps)
 

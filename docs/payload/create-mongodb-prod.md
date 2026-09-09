@@ -33,20 +33,24 @@
 
 ---
 
+### Continue with: Create a local copy of Payload CMS Website template[payload/publish-payload-cms-vps](publish-payload-cms-vps.md#create-a-local-copy-of-payload-cms-website-template)
+
+---
+
 ## Optional: Install MongoDB Compass (Debian based)
 
 https://www.mongodb.com/docs/compass/install/?operating-system=linux&package-type=.deb
 
 ```bash
-wget https://downloads.mongodb.com/compass/mongodb-compass_1.49.6_amd64.deb
+$ wget https://downloads.mongodb.com/compass/mongodb-compass_1.49.6_amd64.deb
 ```
 
 ```bash
-sudo dpkg -i mongodb-compass_1.49.6_amd64.deb
+$ sudo dpkg -i mongodb-compass_1.49.6_amd64.deb
 ```
 
 ```bash
-mongodb-compass
+$ mongodb-compass
 ```
 ---
 
@@ -60,4 +64,4 @@ mongodb-compass
 
 ---
 
-### Continue with: Create a local copy of Payload CMS Website template [publish-payload-cms-vps](publish-payload-cms-vps.md#create-a-local-copy-of-payload-cms-website-template)
+### Continue with: Create a local copy of Payload CMS Website template[payload/publish-payload-cms-vps](publish-payload-cms-vps.md#create-a-local-copy-of-payload-cms-website-template)
