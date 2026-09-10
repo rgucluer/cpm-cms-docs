@@ -90,10 +90,9 @@ When you see these variables through the document , enter the values valid for y
   - github-repo-name: cpm-cms
   - git-repo-url : https://github.com/< github-username >/cpm-cms
   - github-app-name-vm: 
-    - cpm-cms ( Used in Virtual Machine)
+    - cpm-cms-vm ( Used in Virtual Machine)
   - github-app-name-vps: 
     - cpm-cms-vps ( Used in Virtual Private Server)
-    - payload-app-vps ( Used in Virtual Private Server)
 
 - General
   - timezone : Universal

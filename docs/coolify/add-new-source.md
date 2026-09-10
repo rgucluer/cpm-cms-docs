@@ -4,9 +4,10 @@ Following Coolify documentation https://coolify.io/docs/applications/ci-cd/githu
 
 Visit `https://coolify.< dev-domain-name >`
 
-- Coolify Web UI -> Sources -> Add+
-  - New GitHub App
+- Coolify Web UI -> Sources -> New Source
+  - GitHub App
     - Name: < github-app-name-vm >
+      - cpm-cms-for-vm
     - Continue
     - There are two options:
       - Automated Installation
@@ -16,25 +17,31 @@ Visit `https://coolify.< dev-domain-name >`
 
 ### Automated Installation
 
-- Selected Endpoint
-  - Select from select box
-    - Select https://coolify.< dev-domain-name >
-    - Uncheck `Preview Deployments`
-  - Register Now
-  - Create Github App:
-    - GitHub App Name : cpm-cms-vm
-    - Click Create Github App for < github-username >
-  - Allow browser if browser wants permission for this operation
-  - Click Install Repositories on GitHub
-  - Install cpm-cms:
-    - Authorization Request for GitHub - Install `< github-app-name-vm >`
-      - Click: Only select repositories
-        - Select from "Select repositories"
-          - `< github-username >`/`< github-repo-name >`
-      - Click Install
-  - We are back in Coolify UI Sources - GitHub App Form 
-    - App Name: < github-app-name-vm >
-    - Save
+- Webhook endpoint: Use an instance endpoint
+- Instance endpoint: Use https://coolify.< dev-domain-name >
+- Preview deployment access: Do not update pull requests
+- Register with GitHub
+  - Confirm access
+    - Authenticate
+  - Create GitHub App: 
+    - GitHub App name: < github-app-name-vm >
+      - The name must be unique across GitHub.
+      - cpm-cms-for-vm
+    - Complete GitHub Installation
+      -Warning: Repository access has not been installed yet. Complete this step before attaching the source to an application.
+  - Click `Install Repositories`
+  - Authorization Form - Install < github-app-name-vm >
+    - Install on your personal account < github-username >:
+    - Click: Only select repositories
+      - Select from "Select repositories"
+        - `< github-username >`/`< github-repo-name >`
+    - Click Install
+  - We are back in Coolify UI
+    - Sources -> < github-app-name-vm >
+      - Settings -> General
+        - App Name: < github-app-name-vm >
+
+---
 
 ### Continue with : Add Source to the Project [coolify/add-source-to-project](../payload/publish-payload-app.md#add-source-to-the-project-coolifyadd-source-to-project)
 
@@ -44,7 +51,8 @@ Visit `https://coolify.< dev-domain-name >`
 
 - Coolify Web UI -> Sources -> Add+
   - New GitHub App
-    - Name: cpm-cms
+    - Name: < github-app-name-vm >
+      - cpm-cms-for-vm
     - Continue
     - Manual Installation
       - Continue
@@ -52,7 +60,7 @@ Visit `https://coolify.< dev-domain-name >`
 
 ---
 
-## Continue with : Add Source to the Project [coolify/add-source-to-project.md](../payload/publish-payload-app.md#add-source-to-the-project-coolifyadd-source-to-project)
+### Continue with : Add Source to the Project [coolify/add-source-to-project](../payload/publish-payload-app.md#add-source-to-the-project-coolifyadd-source-to-project)
 
 ---
 

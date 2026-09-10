@@ -6,13 +6,10 @@
     - Databases
       - Mongo DB
         - Click Deploy
-          - Database details:
+          - Settings -> General -> Database details:
             - Name: mongodb-payload
-            - Public access
-              - Access: Public through TCP proxy
-                - Public port: 27017
             - Save changes
-          - Resource Limits
+          - Operations -> Resource Limits
             - CPU
               - CPU limit: 0.25
               - CPU Weight: 256
@@ -25,6 +22,14 @@
           - Start/Restart
             - Close "Database Startup" form after "Database started." message
             - Check for Running(green) label on top
+          - Settings -> General -> Public access
+            - Public access
+              - Public port: 27017
+              - Save changes
+            - Public access
+              - Access: Public through TCP proxy
+            - Restart Database
+              - Close Database Startup form
 
 ---
 
