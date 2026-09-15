@@ -49,7 +49,7 @@ NAME      TYPE       SIZE USED PRIO
 ## Creating a Swap File
 Create a swap file if one does not exist
 ```bash
-$ sudo fallocate -l 4G /swapfile
+$ fallocate -l 4G /swapfile
 ```
 
 ```bash

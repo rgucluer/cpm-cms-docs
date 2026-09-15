@@ -15,9 +15,9 @@ cpm-cms-docs is [MIT licensed](LICENSE.md).
 
 ---
 
-Documentation: https://github.com/rgucluer/cpm-cms-docs
+cpm-cms : https://github.com/rgucluer/cpm-cms
 
-Modified Payload CMS website template: https://github.com/rgucluer/cpm-cms
+cpm-cms-docs : https://github.com/rgucluer/cpm-cms-docs
 
 ---
 

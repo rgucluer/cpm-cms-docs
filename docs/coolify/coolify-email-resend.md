@@ -4,15 +4,14 @@
   - resend.com/emails
     - Domains  
       - Add domain
-        - Name: < domain-name >
+        - Name: contact.< domain-name >
         - Region: Choose nearest to you
         - Add domain
-          - Read from Resend page, then got to you DNS management page, and set your DNS records according to the document. It can change according to DNS provider.
+          - Read from Resend page, then go to you DNS management page, and set your DNS records according to the document. It can change according to DNS provider.
             - DKIM
-          - Enable Sending (Green Enabled)
+          - Enable Sending (Check)
             - SPF
             - DMARC
-          - If you enable receiving, also set the mx record for it.
 
 - Copy API Key from Resend
   - Resend -> API Keys:
@@ -20,21 +19,23 @@
     - Create API Key
       - Name: resendsend
       - Permission: Sending access
-      - Domain: Select your domain ( < domain-name > )
+      - Domain: Select your domain ( contact.< domain-name > )
       - Add
         - View API Key
           - Click copy icon, and store the API key in a safe place
           - After you store the API key to a safe place Click Done
 
-- Coolify Settings -> Manage -> Transactional Email
+- Coolify Settings -> Instance -> Email
   - From Name: John Doe
-  - From Address: info@< domain-name >
+  - From Address: info@contact.< domain-name >
   - Resend
     - API Key: Enter the API Key we created at the previous step
     - Resend delivery: Enabled
-    - Click Send Test Email
+  - Save changes    
+  - Resend
+    - Click `Send Test` button
       - Enter Recipient address and hit Send Email
-        - Error: Undefined array key "name"
+        - "Success , Test Email sent." notification appears.
 
 - Coolify UI -> Notifications -> Email
   - Check: Use system wide (transactional) email settings
@@ -43,9 +44,9 @@
       - (Don't forget!; Resend (free version) has limited resources.)
     - Make a change in Notification events
       - This triggers a save event
-    - Click Send Test Email
+    - Click `Send Test` button
       - Enter Recipient address and hit Send Email
-        - Error: Undefined array key "name"
+        - "Success , Test Email sent." notification appears.
 
 ---
 
@@ -55,3 +56,14 @@
 
 ### References
 - https://resend.com/docs/dashboard/domains/manage-domains
+- https://resend.com/docs/dashboard/domains/manage-domains#what-are-spf-records
+- https://resend.com/docs/knowledge-base/hetzner
+
+---
+
+### Troubleshooting
+
+#### Error: Undefined array key "name"
+- Be sure the domain name definitions are correct and point to the same subdomain in Resend.
+  - API Key domain
+  - Domains Domain

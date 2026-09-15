@@ -4,6 +4,8 @@ Read documentation of your VPS Service Provider, and make root user able to logi
 
 ## [Create & Add ssh keys](create-ssh-keys-prod.md)
 
+- If you want to change the SSH port, wait after coolify initial setup.  Change ssh port after you create Coolify root user and connected to Coolify Dashboard.
+
 - ssh to VPS
 - Update apt packages
 
@@ -16,7 +18,7 @@ Install packages
 - ncdu
 
 ```bash
-$ sudo apt install lego nano curl python3-pip ncdu
+$ apt install lego nano curl python3-pip ncdu
 ```
 
 ## Set hostname on VPS
@@ -30,8 +32,10 @@ $ nano /etc/hosts
 ```
 
 ```bash
+127.0.1.1 www.< domain-name >
+127.0.1.1 traefik.< domain-name > coolify.< domain-name >
+127.0.1.1 < servername >.< domain-name > < domain-name > < servername >
 127.0.0.1 localhost
-127.0.1.1 traefik.< domain-name > coolify.< domain-name > www.< domain-name > < prod-domain-name > < servername >.< domain-name > < domain-name > < servername >
 .....
 ```
 Save, and exit.
@@ -66,7 +70,9 @@ Set New Timezone
 $ timedatectl set-timezone < timezone >
 ```
 
-Edit /etc/ssh/sshd_config. After you succesfully connected with public ssh keys, set PasswordAuthentication, and KbdInteractiveAuthentication to no. It will be even better if you limit users who can ssh with AllowUsers directive.
+Edit /etc/ssh/sshd_config. After you succesfully connected with public ssh keys, 
+set PasswordAuthentication, and KbdInteractiveAuthentication to no .
+It will be even better if you limit users who can ssh with AllowUsers directive.
 
 
 ```bash
@@ -95,6 +101,8 @@ $ systemctl restart ssh
 ```
 
 TODO: It would be better if we can use Coolify with a regular user.
+
+Do not close current terminal, open a new terminal window, try, if succesfull then you can close the first terminal .
 
 ---
 

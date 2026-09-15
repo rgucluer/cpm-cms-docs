@@ -6,11 +6,11 @@
 
 ## Coolify - Add a new Project
 
-- Coolify UI -> Projects -> Add
+- Coolify UI -> Projects
   - New Project
-    - Name: payload-project
+    - Name: cpm-cms
     - Description: Payload template (website) for Coolify
-    - Continue
+    - Create project
 
 ## Create a MongoDB using Coolify [payload/create-mongodb-prod](create-mongodb-prod.md)
 
@@ -58,7 +58,7 @@ $ git push origin main
 
 Delete already merged dev branch
 ```bash
-$ git branch -d dev
+$ git branch -D dev
 ```
 
 Delete dev branch on remote
@@ -77,16 +77,14 @@ $ git push origin --delete dev
 - TODO: Implement Backup/Restore operations before/after deployment.
 - Coolify UI on VPS (https://coolify.< domain-name >)
   - Projects : < coolify-project-name > -> Applications : < coolify-application-name >
+    - ( cpm-cms -> payload )
     - Stop service if it is already running. 
-    - Reload Compose File
-    - Save
-    - Advanced -> Force deploy (without cache)
+    - Reload Compose
+    - Actions -> Deploy (without cache)
   - Wait until the message "Container payload-... Started"
     - Click debug icon for more build information
-  - Check the green label above stays green "Running(healthy) for a couple of ten seconds...
-  - After deployment node will build Payload CMS. It takes time (3 - 4 minutes).
-
-## Set Traefik for the new application (VPS) [coolify/set-traefik-for-new-app-vps](../coolify/set-traefik-for-new-app-vps.md)
+  - Check the green label above, if it stays green "Running(healthy) for a couple of ten seconds...
+  - After deployment, pnpm will build Payload CMS. It takes time (3 - 4 minutes).
 
 ## Check the Application
 - Check `https://www.< domain-name >`
@@ -126,6 +124,9 @@ $ git push origin --delete dev
 ---
 
 ## Troubleshooting
+
+### Bad Gateway
+- Check/Apply steps in `Configure the Payload Project (VPS)`
 
 ### Container restarts
   [Click](../troubleshoot/container-restarts.md) for details
