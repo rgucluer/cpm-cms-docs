@@ -32,9 +32,9 @@ $ nano /etc/hosts
 ```
 
 ```bash
-127.0.1.1 www.< domain-name >
-127.0.1.1 traefik.< domain-name > coolify.< domain-name >
-127.0.1.1 < servername >.< domain-name > < domain-name > < servername >
+127.0.1.1 www.< prod-domain-name >
+127.0.1.1 traefik.< prod-domain-name > coolify.< prod-domain-name >
+127.0.1.1 < servername >.< prod-domain-name > < prod-domain-name > < servername >
 127.0.0.1 localhost
 .....
 ```
@@ -102,8 +102,16 @@ $ systemctl restart ssh
 
 TODO: It would be better if we can use Coolify with a regular user.
 
-Do not close current terminal, open a new terminal window, try, if succesfull then you can close the first terminal .
+Do not close current terminal, open a new terminal window, try to ssh in without entering your password, if succesfull then you can close the first terminal .
 
 ---
 
 ### Continue with: Set swap [set-swap](../install-cpm-cms-prod.md#set-swap-set-swap)
+
+---
+### References
+- https://www.digitalocean.com/community/tutorials/ssh-essentials-working-with-ssh-servers-clients-and-keys
+
+- https://superuser.com/questions/8077/how-do-i-set-up-ssh-so-i-dont-have-to-type-my-password
+
+- https://askubuntu.com/questions/46930/how-can-i-set-up-password-less-ssh-login

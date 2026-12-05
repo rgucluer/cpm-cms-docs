@@ -8,8 +8,7 @@ Add the following rows to the file.
 .....
 < virtual-m-ip > www.< dev-domain-name >
 < virtual-m-ip > traefik.< dev-domain-name > coolify.< dev-domain-name >
-< virtual-m-ip > < dev-domain-name >
-< virtual-m-ip > < vm-server-name >
+< virtual-m-ip > < dev-domain-name > < vm-server-name >
 ```
 <kbd>CTRL</kbd> + <kbd>o</kbd> to Save.
 

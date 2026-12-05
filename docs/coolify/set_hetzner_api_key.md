@@ -19,4 +19,13 @@
 
 ---
 
-### Continue with: Configure Coolify - Setup Wildcard SSL Certificates with Traefik [coolify/configure-coolify-traefik-vps](../install-cpm-cms-prod.md#configure-coolify---setup-wildcard-ssl-certificates-with-traefik-coolifyconfigure-coolify-traefik-vpsf)  
+Development:
+
+### Continue with: Configure Coolify - Setup Wildcard SSL Certificates with Traefik [coolify/configure-coolify-traefik](../install-cpm-cms-dev.md#configure-coolify--setup-wildcard-ssl-certificates-with-traefik-coolifyconfigure-coolify-traefik)
+
+---
+
+Production:
+
+### Continue with: Configure Coolify - Setup Wildcard SSL Certificates with Traefik [coolify/configure-coolify-traefik-vps](../install-cpm-cms-prod.md#configure-coolify---setup-wildcard-ssl-certificates-with-traefik-coolifyconfigure-coolify-traefik-vps)  
+

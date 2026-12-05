@@ -15,11 +15,11 @@ We already created a git repository. We will use it.
 
 ### Send e-mail with Resend [coolify/coolify-email-resend](coolify/coolify-email-resend.md)
 
-- Create a snapshot of the Virtual Private Server
+Create a snapshot of the Virtual Private Server
 
 ### Create a Payload CMS Application from a private git repository [payload/publish-payload-cms-vps](payload/publish-payload-cms-vps.md#publish-payload-cms-on-a-virtual-private-server)
 
-- For cpm-cms our git repository is https://github.com/rgucluer/cpm-cms
+- For cpm-cms , git repository is https://github.com/rgucluer/cpm-cms
 
 ---
 

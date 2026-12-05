@@ -7,7 +7,7 @@
 
 ## Coolify - Add a new Project
 
-- Coolify Web UI -> Projects -> New Project
+- Coolify Web UI -> Projects
   - New Project
     - Name: cpm-cms
     - Description: Payload website template for Coolify
@@ -33,7 +33,7 @@ We added the source (GitHub App) to Coolify Sources section in previous step. No
 ## Configure the Payload Project [coolify/configure-payload-dev](../coolify/configure-payload-dev.md)
 
 ## Deploy / Redeploy Payload Application
-- !ATTENTION! Deploy operation will delete all content. 
+- !ATTENTION! Deploy operation will DELETE all content. 
   - TODO: Implement Backup/Restore operations before/after deployment.
 - Coolify UI on VM (https://coolify.< dev-domain-name >)
   - Projects : < coolify-project-name > -> Applications : < coolify-application-name >

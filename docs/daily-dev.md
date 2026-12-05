@@ -136,24 +136,6 @@ $ pnpm update @payloadcms/* --latest
 ```
 
 ```bash
-"@types/node@*" was updated to 22.19.9, not 26.1.2
-```
-
-Select a proper Node version ,  v22.23.2   (Latest LTS: Jod)
-
-```bash
-$ nvm install 22
-```
-
-```bash
-$ nvm use 22
-```
-
-```bash
-$ nvm alias default 22
-```
-
-```bash
 $ corepack enable
 ```
 
@@ -176,16 +158,16 @@ $ pnpm update @payloadcms/* --latest
   - Check the version of the Docker image in Dockerfile, update if necessary
   ```Dockerfile
   # .....
-  ARG NODE_VERSION=22.23.2-alpine
+  ARG NODE_VERSION=24.23.0-alpine
   # .....
   ```
   - Node.js Stable version
     - https://nodejs.org/en/download
-    - Select v22 LTS
-    - v22.23.2
+    - Select v24 LTS
+    - v24.23.0
   - A suitable tag for NODE_VERSION
     - https://hub.docker.com/_/node
-    - 22.23.2-alpine
+    - 24.23.0-alpine
 
 
 - Check Docker image version in docker-compose.yml, change if necessary.
@@ -193,14 +175,14 @@ $ pnpm update @payloadcms/* --latest
 services:
   payload:
     # .....
-    image: custom-payload-website:3.87.1-build.1
+    image: custom-payload-website:3.94.2-build.4
 ```
 
 - Check version in package.json, bump up version if necessary.
 ```javascript
 {
   "name": "personal-blog",
-  "version": "0.2.14",
+  "version": "0.2.16",
 .....
 }
 ```
@@ -288,11 +270,12 @@ $ git push origin dev
 #### Redeploy on VM
 - Coolify UI on VM (`https://coolify.devserver1.my-domain.com`)
   - Project -> < coolify-project-name > -> payload
-    - Stop -> Check "Run Docker Clean ..." -> Continue -> Confirm
-      - Wait, see the red "Exited" label
-    - Click "Reload Compose file"
+    - State alreay must be "Exited", if not stop service
+      - Stop -> Check "Run Docker Clean ..." -> Continue -> Confirm
+        - Wait, see the red "Exited" label
+    - Click "Reload Compose"
     - Save
-    - Click Advanced -> Force Deploy
+    - Click Actions -> Deploy (without cache)
     - Wait 3-4 minutes after deployment finishes.
 
     - Open https://www.< dev-domain-name >/admin
@@ -319,3 +302,12 @@ References:
 ---
 
 ### TODO: Add tests
+
+---
+
+### Troubleshooting
+
+- additional privileges requested: pass "--allow=network.host" to grant requested privileges
+  - dev branch may not exist on your remote git repository
+  - Repeat git commit process, finish with `git push origin dev`
+  - Redeploy on VM

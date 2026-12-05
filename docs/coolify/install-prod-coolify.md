@@ -20,30 +20,10 @@ ICMP    ICMP  Any IPv4, Any IPv6
 8080    UDP   Any IPv4, Any IPv6  ( Traefik )
 ```
 
-Set your ssh connection to VPS establish without entering a password. 
-Check references at the end of this document.
-
 ssh to the Virtual Private Server
 
 ```bash
-$ ssh root@< domain-name > -p < ssh-port >
-```
-
-```bash
-$ nano /etc/ssh/sshd_config
-```
-
-Ensure these settings are present:
-```bash
-PermitRootLogin prohibit-password
-PubkeyAuthentication yes
-PasswordAuthentication no
-```
-Save & Exit
-
-Restart SSH Service
-```bash
-$ systemctl restart ssh
+$ ssh root@< vps-ip-address > -p < ssh-port >
 ```
 
 Update system packages, and restart if necassary.
@@ -58,7 +38,7 @@ $ cd ~
 $ curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 ```
 
-Wait the install process . 
+Wait the install process to finish . 
 
 Result:
 
@@ -92,12 +72,11 @@ WARNING: It is highly recommended to backup your Environment variables file (/da
 [< Date     Time   >] Installation Complete
 ============================================================
 [< Date     Time   >] Coolify installation completed successfully
-[< Date     Time   >] Version: 4.3.17
+[< Date     Time   >] Version: 4.5.3
 [< Date     Time   >] Log file: /data/coolify/source/installation-< date >-< time >.log
 ```
 
 - Backup your /data/coolify/source/.env file on the VPS to a safe place
-- Open port 8000 on firewall
 - Open a web browser, and browse to `http://< vps-ip-address >:8000`
   - If a warning appears, Choose to continue to http site.
   - If address starts with 'https', change it to 'http', and try again
@@ -120,12 +99,6 @@ WARNING: It is highly recommended to backup your Environment variables file (/da
 ---
 
 ### References:
-- https://www.digitalocean.com/community/tutorials/ssh-essentials-working-with-ssh-servers-clients-and-keys
-
-- https://superuser.com/questions/8077/how-do-i-set-up-ssh-so-i-dont-have-to-type-my-password
-
-- https://askubuntu.com/questions/46930/how-can-i-set-up-password-less-ssh-login
-
 - Following [self hosted installation instructions](https://coolify.io/self-hosted/) for [Coolify](https://coolify.io/)
 
 - https://coolify.io/docs/get-started/installation#quick-installation-recommended

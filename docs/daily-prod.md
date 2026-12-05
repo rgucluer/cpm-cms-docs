@@ -65,15 +65,25 @@ $ git push origin main
         - Wait for `Exited` label
       - Configuration -> General -> Reload Compose File
       - Save
-      - Deploy
+      - Deploy (without cache)
         - Check the green label above stays green "Running(healthy) for a couple of ten seconds...
       - After deployment, node will build Payload CMS. It takes time (3 - 4 minutes).
+        - Or
+          - Click another Deployment History
+          - Click back to last Deployment History
+          - ( Does not alway update, repeat if stucks a while )
       - Open https://www.< prod-domain-name >/admin
         - Login
         - Click Seed your database
           - We do this after a deployment
           - Open https://www.< prod-domain-name >
           - Home page renders with images and default theme
+
+      - Delete Demo Author
+        - Open https://www.< prod-domain-name >/admin
+          - Users
+            - Select Demo Author by clicking the checkbox left of the User
+            - Click Delete on top right
 
 ## Delete dev branch
 

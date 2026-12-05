@@ -31,6 +31,7 @@
         - Click settings button for https://< dev-domain-name >
           - Search engine indexing: Noindex
           - www redirect: Redirect to www
+          - Save
           - Close form
         - You can also disable indexing for the www one
         - DNS status will give a mismatch error, ignore it (It will point to Developer PC IP)
@@ -45,8 +46,8 @@
             - Runtime: Available in the container
             - Interpolation: Interpolate $VARIABLES
           - Click Add Variable
-      - NODE_OPTIONS=--no-deprecation --max-old-space-size=2048
-      - HOSTNAME=0.0.0.0
+      - NODE_OPTIONS: --no-deprecation --max-old-space-size=2048
+      - HOSTNAME: 0.0.0.0
       - DATABASE_URL: Get value from mongodb-payload Mongo URL (internal), and paste as value. 
       - PAYLOAD_SECRET: < copy value from local copy .env file to here >
       - NEXT_PUBLIC_SERVER_URL : https://www.< dev-domain-name >

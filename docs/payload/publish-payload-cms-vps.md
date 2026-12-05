@@ -24,7 +24,15 @@ https://git-scm.com/cheat-sheet
 
 On Developer PC
 
-Commit all changes.
+Commit all changes. Working tree must be clean.
+```bash
+$ git status
+```
+
+```bash
+On branch dev
+nothing to commit, working tree clean
+```
 
 Merge dev branch to main branch
 
@@ -87,21 +95,23 @@ $ git push origin --delete dev
   - After deployment, pnpm will build Payload CMS. It takes time (3 - 4 minutes).
 
 ## Check the Application
-- Check `https://www.< domain-name >`
+- Check `https://www.< prod-domain-name >`
   - Works, good `:)` .
   - Not working, bad `:(`, try [troubleshooting](#troubleshooting).
 
 - Click `Visit the admin dashboard`
-  - `https://www.< domain-name >/admin`
+  - `https://www.< prod-domain-name >/admin`
   - Create your first user, or login
   - Click "Seed your database", wait ...
     - If successful we get the `Database seeded! You can now visit your website` message.
       - Or just a "done" prompt right of "Seed your database" link.
     - If process fails check for file permissions and ownership in payload service container. For more information read troubleshooting below.
 
-- Visit `https://www.< domain-name >`
+- Visit `https://www.< prod-domain-name >`
 
 - Page renders with images.
+
+- Delete Demo User or change it's login information.
 
 - Learn more ... [https://payloadcms.com/docs/getting-started/what-is-payload](https://payloadcms.com/docs/getting-started/what-is-payload)
 

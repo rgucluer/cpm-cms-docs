@@ -24,8 +24,8 @@ ssh:
 # < vm-server-name >
 hostname: devserver1
 
-# < vm-server-name >.< domain-name >
-fqdn: devserver1.my-domain.com
+# < dev-domain-name >
+fqdn: devblogserver.my-domain.com
 
 disable_root: false
 
@@ -102,7 +102,7 @@ $ cd < cpm-cms-docs >/multipass/cloud-init
 ```bash
 $ multipass launch 24.04 --name coolvm --cpus 2 --disk 40G --memory 8G --cloud-init cloud-config.yaml
 ```
-Set cpus, disk, memory according to your setup. Launch will take some time.  Also may give an error, "launch failed: The following errors occurred:
+Set cpus, disk, memory according to your setup. Launch will take some time. Also may give an error, "launch failed: The following errors occurred:
 timed out waiting for initialization to complete", but still work.
 
 ```bash

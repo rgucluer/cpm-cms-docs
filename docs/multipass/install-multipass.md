@@ -19,7 +19,7 @@ $ sudo systemctl daemon-reload
 ```
 
 - Add the directory to your shell profile
-  - (~/.bashrc or similar file depends on your distribution)
+  - (~/.bashrc or similar. File depends on your distribution)
 
 ```bash
 export PATH="$PATH:/snap/bin" 

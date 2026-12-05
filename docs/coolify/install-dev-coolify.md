@@ -2,8 +2,7 @@
 
 ### Ports should be opened for self hosting Coolify
 The the following inbound ports must be open in Virtual Machine. 
-They are already open in our setup. If you add a firewall to your Virtual Machine setup, 
-don't forget to open the ports.
+They are already open in our setup. If you add a firewall to your Virtual Machine setup, don't forget to open the ports.
 
 ```bash
 ICMP    ICMP  Any IPv4, Any IPv6
@@ -22,9 +21,7 @@ ICMP    ICMP  Any IPv4, Any IPv6
 8080    UDP   Any IPv4, Any IPv6  ( Traefik )
 ```
 
-
-
-ssh to the virtual machine
+ssh to the Virtual Machine
 
 ```bash
 $ ssh root@< virtual-m-ip >
@@ -60,7 +57,7 @@ $ cd ~
 $ curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
 ```
 
-Wait the install process . 
+Wait the install process to finish . 
 
 Result:
 
@@ -92,7 +89,7 @@ WARNING: It is highly recommended to backup your Environment variables file (/da
 [< Date     Time   >] Installation Complete
 ============================================================
 [< Date     Time   >] Coolify installation completed successfully
-[< Date     Time   >] Version: 4.3.17
+[< Date     Time   >] Version: 4.3.21
 [< Date     Time   >] Log file: /data/coolify/source/installation-< date >-< time >.log
 ```
 
@@ -113,7 +110,7 @@ WARNING: It is highly recommended to backup your Environment variables file (/da
 
 ---
 
-### Continue with : Configure Coolify - Setup Wildcard SSL Certificates with Traefik [coolify/configure-coolify-traefik](../install-cpm-cms-dev.md#configure-coolify--setup-wildcard-ssl-certificates-with-traefik-coolifyconfigure-coolify-traefik)
+### Continue with : Configure Coolify - Set Hetzner API Key if you use Hetzner [coolify/set_hetzner_api_key](coolify/set_hetzner_api_key.md)  
 
 ---
 

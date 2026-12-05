@@ -2,18 +2,20 @@
 
 On Controller PC
 - Add your ssh keys
+- When you see a $ sign in a terminal, it means enter command after it.
+  - Done this to differentiate between result displaying terminals from action needed terminals.
 
 ## Install nvm 
 
 https://nodejs.org/en/download
 
-Get Node.js 22 (LTS) for Linux using nvm with pnpm
+Get Node.js 24 (LTS) for Linux using nvm with pnpm
 
 Select from select boxes,
-- Get Node.js: v22 LTS
+- Get Node.js: v24.23.0 LTS
 - for: Linux
 - using: nvm
-- with: npm
+- with: pnpm
 
 On Developer PC
 
@@ -21,12 +23,10 @@ On Developer PC
 $ cd ~
 ```
 ```bash
-$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.6/install.sh | bash
+$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
 ```
 
-```bash
-$ \. "$HOME/.nvm/nvm.sh"
-```
+Close terminal windows. Open a new terminal and continue
 
 ```bash
 $ command -v nvm
@@ -37,22 +37,23 @@ If the result is "nvm" then nvm installation is complete.
 ## Install Node
 
 ```bash
-$ nvm install 22
+$ nvm install 24
 ```
 
 ```bash
-$ nvm use 22
+$ nvm use 24
 ```
 
 ```bash
-$ nvm alias default 22
+$ nvm alias default 24
 ```
 
 ```bash
 $ node -v
 ```
+
 ```bash
-v22.23.2
+v24.23.0
 ```
 
 ## Install pnpm
@@ -61,7 +62,7 @@ https://pnpm.io/installation
 
 
 ```bash
-$ npm install --global corepack@latest
+$ npm install --global corepack
 ```
 
 ```bash
@@ -71,6 +72,10 @@ $ corepack enable
 ```bash
 $ corepack enable pnpm
 ```
+---
+
+Close all terminal windows, continue with new opened ones.
+
 ---
 
 ### Continue with : Create a Payload CMS Application [payload/publish-payload-app](../payload/publish-payload-app.md#create-a-payload-cms-application)
