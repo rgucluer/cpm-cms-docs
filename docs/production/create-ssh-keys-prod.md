@@ -16,8 +16,6 @@ $ cd ~/.ssh
 $ ssh-keygen -C < vps-user-name > -f < vps-user-key >
 ```
 
-Enter < vps-user-name > without angle brackets
-
 It will ask for a passphraze, you can enter one, or skip it by pressing <kbd>ENTER</kbd> . ( You will need this passphraze later, keep it safe. )
 
 Make key pair readable/writable only by the user: 

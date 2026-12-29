@@ -1,35 +1,34 @@
 ## Coolify - Create Private Key
 
-- Coolify Web User Interface:
-  - Keys & Tokens
-    - Private Keys
-    - Add
-        - Name: < coolify-private-ssh-key-name >
-          - Change name as you want    
-      - We have two options:
-        - Add an existing key
-          - Paste key content into Private Key input
-          - Continue
-          - Save
-        - Generate a new key
-          - Click Generate new RSA SSH Key
-          - Continue
-- Coolify Web User Interface:
-  - Keys & Tokens
-  - Refresh page
----
+- Create Private key in GitHub interface
+  - GitHub -> Settings -> Developer Settings -> GitHub Apps -> < github-app-name-vm >
+    - Credentials
+      - Click `New key`
+        - Save file to a safe place
 
-## Add related public key to VM/VPS's authorized_keys file
+- Add the Private Key to Coolify
+  - Coolify Web User Interface:
+    - Keys & Tokens
+      - Private Keys
+        - Click `New Private Key` -> Add manually
+          - Name: < coolify-github-private-ssh-key-name-vm >
+            - Change name as you want
+          - Add an existing key
+            - Paste private key file content into Private Key input
+            - Continue
+            - Save
 
-ssh to VM
-```bash
-$ ssh root@< virtual-m-ip >
-```
+- Bind the Private Key to the Payload Application
+  - Coolify Web User Interface:
+    - Integrations -> Sources -> < github-app-name-vm >
+      - Private key -> < coolify-github-private-ssh-key-name-vm >
+      - Check other values 
+        - App ID, Installation ID, Client ID, Client secret
+      - Click `Sync Name`
+        - GitHub App name and private key name synchronized successfully.
+      - Click `Test Connection`
+        - Connection successful! Authenticated as GitHub App: < github-app-name-vm >
 
-```bash
-$ nano ~/.ssh/authorized_keys 
-```
 
-Copy public key content from Coolify, and paste as a new line in VM text editor. Save & exit .
 
 

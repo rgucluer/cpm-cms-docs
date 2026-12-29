@@ -5,7 +5,7 @@ $ cd < workspace-full-path >
 ```
 
 ```bash
-$ pnpx create-payload-app@3.88.0 -t website
+$ pnpx create-payload-app@3.97.0 -t website
 ```
 
 ```bash
@@ -60,12 +60,10 @@ Select your database (up,down), ENTER to continue
 ```
 - Delete the current value. 
   - Copy Database URL from Mongo DB
-    - Coolify UI -> Project -> < coolify-project-name > -> Databases: mongodb-payload
-      - Public Access -> Access -> Public through TCP Proxy
-        - Public port: 27017
-      - Reveal & Copy the value of Mongo URL (public) 
+    - Coolify UI -> Project -> < coolify-project-name > -> Databases: mongodb-payload -> 
+      Mongo URL (public) -> Reveal & Copy
   - Paste Database URL in terminal, DO NOT press Enter 
-  - Change IP address with the IP address of the VM. Get the VM IP from multipass list command 
+  - Change IP address with the IP address of the VM. Get the VM IP from `multipass list` command 
   - Press Enter to continue
 
 ```bash
@@ -76,10 +74,11 @@ Select your database (up,down), ENTER to continue
 │  ● None
 └
 ```
+
 I choosed None, choose as you wish, and continue
 
 ```bash
-◇  Found latest version of Payload 3.88.0
+◇  Found latest version of Payload 3.97.0
 │
 ◇  Using pnpm.
 │  

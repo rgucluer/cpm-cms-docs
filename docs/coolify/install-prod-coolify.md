@@ -100,5 +100,4 @@ WARNING: It is highly recommended to backup your Environment variables file (/da
 
 ### References:
 - Following [self hosted installation instructions](https://coolify.io/self-hosted/) for [Coolify](https://coolify.io/)
-
 - https://coolify.io/docs/get-started/installation#quick-installation-recommended

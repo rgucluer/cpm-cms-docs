@@ -1,6 +1,6 @@
 ## Install Canonical Multipass
 
-#### Install Ubuntu, Debian, PopOS
+#### Install on Ubuntu, Debian, PopOS
 ```bash
 $ sudo apt install nano curl python3-pip snapd
 ```

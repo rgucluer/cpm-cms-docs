@@ -18,7 +18,7 @@ $ ssh-add ~/.ssh/< github-user-key >
 
 ## Start Virtual Machine
 ```bash
-$ multipass start coolvm
+$ multipass start < vm-name >
 ```
 ```bash
 $ multipass list
@@ -40,8 +40,8 @@ Changes for IP
 - /etc/hosts on Developer PC
 ```bash
 .....
-10.9.172.90 traefik.devserver1.my-domain.com coolify.devserver1.my-domain.com 
 10.9.172.90 www.devserver1.my-domain.com
+10.9.172.90 traefik.devserver1.my-domain.com coolify.devserver1.my-domain.com 
 10.9.172.90 devserver1.my-domain.com
 10.9.172.90 devserver1
 ```
@@ -121,18 +121,10 @@ $ git switch -c dev
 
 ### Update Payload CMS version if a new version exists
 
-```bash
-$ cd < payload-app-full-path >
-```
-
 - Stop Payload service in VM
 
 ```bash
-$ pnpm update payload --latest
-```
-
-```bash
-$ pnpm update @payloadcms/* --latest  
+$ cd < payload-app-full-path >
 ```
 
 ```bash
@@ -156,33 +148,28 @@ $ pnpm update @payloadcms/* --latest
 ### Check version of the following
 - Node docker image
   - Check the version of the Docker image in Dockerfile, update if necessary
+  - < payload-app-full-path >/Dockerfile
   ```Dockerfile
   # .....
-  ARG NODE_VERSION=24.23.0-alpine
+  ARG NODE_VERSION=24-alpine
   # .....
   ```
-  - Node.js Stable version
-    - https://nodejs.org/en/download
-    - Select v24 LTS
-    - v24.23.0
-  - A suitable tag for NODE_VERSION
-    - https://hub.docker.com/_/node
-    - 24.23.0-alpine
-
+- https://nodejs.org/en
+  - v24.24.0 Latest LTS
 
 - Check Docker image version in docker-compose.yml, change if necessary.
 ```yaml
 services:
   payload:
     # .....
-    image: custom-payload-website:3.94.2-build.4
+    image: custom-payload-website:3.97.0-build.3
 ```
 
 - Check version in package.json, bump up version if necessary.
 ```javascript
 {
-  "name": "personal-blog",
-  "version": "0.2.16",
+  "name": "payload-app",
+  "version": "0.2.33",
 .....
 }
 ```
@@ -268,21 +255,20 @@ $ git push origin dev
 ```
 
 #### Redeploy on VM
-- Coolify UI on VM (`https://coolify.devserver1.my-domain.com`)
-  - Project -> < coolify-project-name > -> payload
-    - State alreay must be "Exited", if not stop service
-      - Stop -> Check "Run Docker Clean ..." -> Continue -> Confirm
-        - Wait, see the red "Exited" label
+- !ATTENTION! Deploy operation will delete all content. 
+- TODO: Implement Backup/Restore operations before/after deployment.
+- Coolify UI on VM (`https://coolify.< dev-domain-name >`)
+  - Project -> < coolify-project-name > -> < coolify-application-name >
+    - Actions -> Stop -> Check "Run Docker Clean ..." -> Continue -> Confirm
+      - Wait for `Exited` label
     - Click "Reload Compose"
-    - Save
-    - Click Actions -> Deploy (without cache)
-    - Wait 3-4 minutes after deployment finishes.
-
+    - Actions -> Deploy (without cache)
+      - Check the green label above stays green "Running(healthy) for a couple of ten seconds...
+    - After deployment, node will build Payload CMS. It takes time (3 - 4 minutes).
     - Open https://www.< dev-domain-name >/admin
       - Login
       - Click Seed your database
         - We do this after a deployment
-        - TODO: Implement a backup/restore process to persist existing content between deployments.
         - Open https://www.< dev-domain-name >
         - Home page renders with images and default theme
 
@@ -309,5 +295,5 @@ References:
 
 - additional privileges requested: pass "--allow=network.host" to grant requested privileges
   - dev branch may not exist on your remote git repository
-  - Repeat git commit process, finish with `git push origin dev`
+  - Repeat git commit process
   - Redeploy on VM

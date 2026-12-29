@@ -2,24 +2,23 @@
 
 - Coolify Web UI -> Projects -> < coolify-project-name > ( production )
   - Resource -> < coolify-application-name >   Type: Application
-    - Settings -> General
+    - General
       - Application details -> Click Reload Compose
       - Name: < coolify-application-name >
         - payload
       - Description: Payload template (website) for Coolify
         - Save changes
-      - Build pipeline
+      - Build & deploy
         - Build strategy: Compose
         - Base Directory: /
         - Check: Preserve repository during deployment
         - Docker compose location : /docker-compose.yml
-        - Save changes
       - Docker Compose
         - Check : Escape special characters in labels
-      - Deployment lifecycle
+      - Deployment commands
         - Post-deployment: `/app/after-deploy.sh`
         - Save changes
-    - Settings -> Domains
+    - Domains
       - Add Domain
         - Add domain Form
           - Service: payload
@@ -28,14 +27,18 @@
             - devserver1.my-domain.com
           - Save
           - This will also add www.< dev-domain-name >
-        - Click settings button for https://< dev-domain-name >
+        - https://< dev-domain-name >
+          - Domain actions -> Edit
           - Search engine indexing: Noindex
           - www redirect: Redirect to www
           - Save
           - Close form
         - You can also disable indexing for the www one
         - DNS status will give a mismatch error, ignore it (It will point to Developer PC IP)
-    - Settings -> Environment Variables
+        - Redirects
+          - Redirect HTTP to HTTPS: Enabled
+          - Redirect type: Permanent
+    - Environment Variables
       - Add the following variables
         - For every variable
           - Click Add
@@ -49,32 +52,37 @@
       - NODE_OPTIONS: --no-deprecation --max-old-space-size=2048
       - HOSTNAME: 0.0.0.0
       - DATABASE_URL: Get value from mongodb-payload Mongo URL (internal), and paste as value. 
-      - PAYLOAD_SECRET: < copy value from local copy .env file to here >
+      - PAYLOAD_SECRET: < copy value from local copy .env file to here, or enter a different one >
       - NEXT_PUBLIC_SERVER_URL : https://www.< dev-domain-name >
-      - CRON_SECRET: < copy value from local copy .env file to here , or Enter_your_password_here >
-      - PREVIEW_SECRET: < copy value from local copy .env file to here , or Enter_your_password_here >
+      - CRON_SECRET: < copy value from local copy .env file to here , or enter a different one >
+      - PREVIEW_SECRET: < copy value from local copy .env file to here , or enter a different one >
 
-    - Settings -> Advanced
-      - Build
+    - Advanced
+      - Build&deploy
         - Build cache: Use Docker build cache
         - Build arguments: Inject Build Args automatically
         - Source commit availability: Runtime only
+        - Network hosts during build: Add network containers as hosts
+        - Deployment
+          - Auto Deploy: Manual deployments only
+        - Git
+          - Submodules: Clone submodules
+          - Git LFS: Enabled
+          - Clone depth: Shallow clone (latest commit only)
+        - Docker Compose
+          - Compose deployment: Managed by Coolify
+          - Predefined network: Connect to predefined Coolify network
       - Container:
         - Container naming: Generated name (rolling updates)
-      - Deployment
-        - Auto Deploy: Manual deployments only
-      - Git
-        - Submodules: Clone submodules
-        - Git LFS: Enabled
-        - Clone depth: Shallow clone
-      - Docker Compose
-        - Compose deployment: Managed by Coolify
-        - Predefined network: Connect to predefined network
+        - Container name prefix: payload
+        - Save changes
       - Proxy
         - Gzip compression: Enabled
         - Path prefixes: Strip prefixes
+        - Certificate resolver
+          - Server setting (letsencrypt)
 
-    - Deploy -> Git Source
+    - Git Source
       - Repository:
         - < github-username >/< github-repo-name >
       - Branch: 
@@ -82,19 +90,6 @@
       - Commit SHA
         - HEAD
       - Save changes
- 
-    - Operations -> Resource Limits
-      - CPU
-        - CPU limit: 0.5
-          - Number is a fractional number. 0.000 means no limit.
-        - CPU Weight: 512
-      - Memory
-        - Memory reservation: 2g
-        - Memory Limit: 2g
-        - Memory and Swap Limit: 2g
-        - Swappiness: 1
-        - Save changes
-        - ( Set Memory values to according to your setup. )
 
 ---
 

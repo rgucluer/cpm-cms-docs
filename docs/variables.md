@@ -8,9 +8,7 @@ When you see these variables through the document , enter the values valid for y
   - workspace-full-path: /home/< local-user-name >/< workspace >
   - dev-pc-local-ip: Developer PC local IP
   - dev-pc-global-ip: Global IP address that Developer PC connects to internet.
-    - Coolify UI -> Settings -> Configuration -> General -> Network addresses
-      - Instance public IPv4 
-      
+
 - Domain information
   - domain-name: my-domain.com
     - The domain name registered to you. 
@@ -33,7 +31,7 @@ When you see these variables through the document , enter the values valid for y
     - SSH key for < vm-user-name >
   - vm-root-key: Virtual Machine ssh key for root user
   - vm-ssh-port: 22
-  - virtual-m-ip: IP of Virtual Machine. Learn from the result of multipass list command.
+  - virtual-m-ip: IP of Virtual Machine. Learn from the result of `multipass list` command.
   - vm-server-name: devserver1
 
 - Virtual Private Server
@@ -53,12 +51,8 @@ When you see these variables through the document , enter the values valid for y
   - coolify-server-name
     - < vm-server-name >
     - < vps-server-name >
-    - Coolify Payload Service Name
-      - Combine Payload Coolify docker compose service name , and Payload Coolify Resource UUID with a hyphen
-        - Click Details button in Configuration -> General section
-          - Get UUID
-          - < coolify-application-name >-< UUID >
-            - payload-some25charsuuidstring1234
+    - Coolify Payload App Service Name
+      - TODO: Enter how to find Payload App Service Name
   - Databases
     - database-name: mongodb-payload
   - Traefik ( Coolify Proxy )
@@ -74,13 +68,15 @@ When you see these variables through the document , enter the values valid for y
       - Look up for your DNS Provider's settings in https://go-acme.github.io/lego/dns/#dns-providers
     - traefik-ping-address : https://traefik.my-server.com/ping
   - coolify-github-private-ssh-key-name
-    - github-app-cpm-cms
+    - github-app-cpm-cms-vps
+  - coolify-github-private-ssh-key-name-vm
+    - github-app-cpm-cms-vm
   - Sources
     - Source ID
       - Coolify Web UI -> Sources
-        - Click the related App Name (cpm-cms)
+        - Click the related App Name ( < github-app-name-vm > )
           - Source ID is the last section of the URL of this web page.
-            - https://`< dev-domain-name >`/source/github/`< Source ID >`
+            - https://coolify.`< dev-domain-name >`/source/github/`< Source ID >`
 
 - GitHub
   - github-username: githubuser
@@ -90,27 +86,9 @@ When you see these variables through the document , enter the values valid for y
   - github-repo-name: cpm-cms
   - git-repo-url : https://github.com/< github-username >/cpm-cms
   - github-app-name-vm: 
-    - cpm-cms-vm ( Used in Virtual Machine)
+    - cpm-cms-for-vm ( Used in Virtual Machine)
   - github-app-name-vps: 
-    - cpm-cms-vps ( Used in Virtual Private Server)
-
-- General
-  - timezone : Universal
-    - Utc
-    - Europe/Istanbul
-
-
-Conventions:
-
-If you see a `$` sign in terminal screen, it means content after `$` sign is a command you enter in a terminal and execute.
-
-```bash
-$ ls -la
-```
-
-Will use to seperate terminal result screens from command lines.
-
-
+    - cpm-cms-for-vps ( Used in Virtual Private Server)
 
 
 

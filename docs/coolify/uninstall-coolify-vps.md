@@ -67,7 +67,6 @@ Similarly remove other images.
 
 Coolify Successfully Uninstalled .
 
-
 ---
 
 ### Back to [README](../../README.md)

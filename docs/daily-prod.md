@@ -57,27 +57,19 @@ $ git push origin main
 - !ATTENTION! Deploy operation will delete all content. 
 - TODO: Implement Backup/Restore operations before/after deployment.
 - Coolify UI on VPS ( https://coolify.< domain-name > ) 
-  - Projects -> < coolify-project-name > 
-    - Applications -> payload
-      - Stop -> 
-        - Confirm Application Stopping -> Continue 
-        - Confirm Application Stopping -> Confirm
-        - Wait for `Exited` label
-      - Configuration -> General -> Reload Compose File
-      - Save
-      - Deploy (without cache)
-        - Check the green label above stays green "Running(healthy) for a couple of ten seconds...
+  - Projects -> < coolify-project-name > -> < coolify-application-name >
+    - Actions -> Stop -> Check "Run Docker Clean ..." -> Continue -> Confirm
+      - Wait for `Exited` label
+    - Click Reload compose
+    - Actions -> Deploy (without cache)
+      - Check the green label above stays green "Running(healthy) for a couple of ten seconds...
       - After deployment, node will build Payload CMS. It takes time (3 - 4 minutes).
-        - Or
-          - Click another Deployment History
-          - Click back to last Deployment History
-          - ( Does not alway update, repeat if stucks a while )
-      - Open https://www.< prod-domain-name >/admin
-        - Login
-        - Click Seed your database
-          - We do this after a deployment
-          - Open https://www.< prod-domain-name >
-          - Home page renders with images and default theme
+    - Open https://www.< domain-name >/admin
+      - Login
+      - Click Seed your database
+        - We do this after a deployment
+        - Open https://www.< prod-domain-name >
+        - Home page renders with images and default theme
 
       - Delete Demo Author
         - Open https://www.< prod-domain-name >/admin
@@ -103,5 +95,5 @@ We can continue to daily-dev
 
 ---
 
-### [Back to README](../README.md)
+### Back to [README](../README.md)
 

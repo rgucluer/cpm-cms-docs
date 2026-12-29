@@ -1,8 +1,7 @@
 # Create a MongoDB using Coolify
 
-- Coolify UI -> Projects -> cpm-cms (production) 
-  - Resources
-    - +New Resource
+- Coolify UI -> Projects -> < coolify-project-name > (production) 
+  - +New Resource
     - Databases
       - Mongo DB
         - Click Deploy

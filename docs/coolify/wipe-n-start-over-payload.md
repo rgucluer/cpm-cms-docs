@@ -18,8 +18,8 @@
       - service value of payload-https route must be correctly set
         - payload-abc...yz@docker
       - Save
-- Restart Proxy - Traefik
-  - VM -> Coolify -> Servers -> < coolify-server-name > -> Restart Proxy
+- Restart Proxy
+  - Coolify UI -> Servers -> < servername > -> Proxy -> Restart Proxy
 - Check https://www.< dev-domain-name >
   - Click "Visit the admin dashboard"
     - Create a new Payload admin user

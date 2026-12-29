@@ -1,6 +1,6 @@
 ## Install Development Environment
 
-Install a Payload App on a Virtual Machine
+Install Payload App on a Virtual Machine
 
 ### Set swap [set-swap](set-swap.md)
 
@@ -18,11 +18,7 @@ Install a Payload App on a Virtual Machine
 
 ### Create a Payload CMS Application from a private git repository [payload/publish-payload-app](payload/publish-payload-app.md)
 
-### Setup e-mail provider [payload/set-email](payload/set-email.md)
-
-### TODO: Add persistent storage
-
-### TODO: Setup a logging solution
+### Setup e-mail provider for Payload CMS [payload/set-email](payload/set-email.md)
 
 ---
 

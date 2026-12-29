@@ -12,7 +12,7 @@ https://nodejs.org/en/download
 Get Node.js 24 (LTS) for Linux using nvm with pnpm
 
 Select from select boxes,
-- Get Node.js: v24.23.0 LTS
+- Get Node.js: v24.24.0 LTS
 - for: Linux
 - using: nvm
 - with: pnpm
@@ -23,7 +23,7 @@ On Developer PC
 $ cd ~
 ```
 ```bash
-$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
+$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 ```
 
 Close terminal windows. Open a new terminal and continue
@@ -53,7 +53,7 @@ $ node -v
 ```
 
 ```bash
-v24.23.0
+v24.24.0
 ```
 
 ## Install pnpm
@@ -62,7 +62,7 @@ https://pnpm.io/installation
 
 
 ```bash
-$ npm install --global corepack
+$ npm install --global corepack@latest
 ```
 
 ```bash

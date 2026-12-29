@@ -1,4 +1,4 @@
-Run Virtual Machine, database service must be runnning. Stop payload service in VM if it is running .
+Run Virtual Machine, database service must be runnning. Stop payload service in VM, if it is running .
 
 On Dev PC
 ```bash
@@ -8,28 +8,28 @@ $ cd < payload-app-full-path >
 Check the version of the Docker image, update if necessary
 ```Dockerfile
 # .....
-ARG NODE_VERSION=24.23.0-alpine
+ARG NODE_VERSION=24-alpine
 # .....
 ```
 
 - Check Payload CMS https://github.com/payloadcms/payload
-  - Check tags
+  - Check tags/releases
 ```text
 v4.0.0-canary.39
 .....
-v3.94.2
+v3.97.0
 ```
-  - I use v3.94.2
+  - I use v3.97.0
 
 - Check version in package.json, bump up version if necessary.
-  - https://github.com/rgucluer/cpm-cms/blob/main/package.json
-  - [Update Payload CMS version](../payload/update-payload.md)
+  - https://github.com/< github-username >/< github-repo-name >/blob/main/package.json
+  - Update Payload CMS version [payload/update-payload](../payload/update-payload.md)
 - Check Docker image version in docker-compose.yml, change if necessary.
 ```yaml
 services:
   payload:
     # .....
-    image: custom-payload-website:3.94.2-build.3
+    image: custom-payload-website:3.97.0-build.1
 ```
 
 - Set output to standalone in next.config.ts .
@@ -80,7 +80,7 @@ If got an Error:
   ● sharp
   ● unrs-resolver
   ```
-  Select all with <kbd>space</kbd>, <kbd>Enter</kbd> to continue
+  Select all with <kbd>a</kbd>, <kbd>Enter</kbd> to continue
 
   ```bash
   ? The next packages will now be built: esbuild, sharp, unrs-resolver.
@@ -106,7 +106,7 @@ $ pnpm dev
 
 Check `http://localhost:3000`
 
-Fix any error if occurs. If page renders without pictures, it is OK. Stop the service CTRL + C 
+Fix any error if occurs. If page renders with/without pictures, it is OK. Stop the service CTRL + C 
 
 ```bash
 $ pnpm build
@@ -129,15 +129,25 @@ or
 $ git push origin main
 ```
 
+- Check all environment variables on Virtual Machine 
+
 - Coolify UI -> Projects -> < coolify-project-name > -> < coolify-application-name >
   - Stop application if it is running
-  - Reload Compose File
-  - Save
+  - Reload Compose
+  - Deploy (without cache)
+    - If error occurs, fix the error, and repeat this tutorial from start to this step
+  - `View -> Debug logs` shows the debug messages
+  - Wait 3-4 minutes after deployment finishes.
+    - Deselect View -> Debug logs
+    - Select View -> Debug logs
 
-
-- Coolify UI (On VM) -> Projects -> cpm-cms (production) -> payload(devserver1) -> Deploy (without cache)
-- If error occurs, fix and repeat this fix tutorial to this step
-- Wait 3-4 minutes after deployment finishes.
+```bash
+▲ Next.js 16.3.3
+- Local:         http://localhost:3000
+- Network:       http://0.0.0.0:3000
+✓ Ready in 0ms
+✓ Running next.config took 1.5ms 
+```
 
 - Open https://www.< dev-domain-name >/admin
   - Login

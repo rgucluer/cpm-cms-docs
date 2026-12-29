@@ -45,7 +45,7 @@ Don't forget the "*" at the end.
 
 ### Add ssh key to ssh agent for Coolify VM root user
 ```bash
-$ ssh-add ~/.ssh/< vm-root-key>
+$ ssh-add ~/.ssh/< vm-root-key >
 ```
 
 ---

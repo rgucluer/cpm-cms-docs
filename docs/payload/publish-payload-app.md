@@ -1,4 +1,4 @@
-# Publish a Payload CMS on a Virtual Machine
+# Publish Payload CMS on a Virtual Machine
 
 ## Open Coolify Web UI of Virtual Machine
 
@@ -28,7 +28,7 @@ If you already have a git repository, use this method.
 ## Add a new source ( GitHub App ) to Coolify [coolify/add-new-source](../coolify/add-new-source.md)
 
 ## Add Source to the Project [coolify/add-source-to-project](../coolify/add-source-to-project.md)
-We added the source (GitHub App) to Coolify Sources section in previous step. Now we will connect that to our Coolify Project . 
+We added the source to Coolify Sources section in previous step(for private git repositories). Now we will connect that to our Coolify Project . 
 
 ## Configure the Payload Project [coolify/configure-payload-dev](../coolify/configure-payload-dev.md)
 
@@ -41,8 +41,8 @@ We added the source (GitHub App) to Coolify Sources section in previous step. No
     - Reload Compose
     - Actions -> Deploy (without cache)
   - Wait until the message "Container payload-... Started"
-    - Click debug icon for more build information
-  - Check the green label above, if it stays green "Running(healthy) for a couple of ten seconds...
+    - Click `View->Debug Logs` for more build information
+  - Check the green label above, if it stays green `Running(healthy)` for a couple of ten seconds...
   - After deployment, node will build Payload CMS. It takes time (3 - 4 minutes).
 
 ## Check the Application
@@ -68,9 +68,11 @@ We added the source (GitHub App) to Coolify Sources section in previous step. No
 
 ## Continue with:
 
-### Production Environment [production](../README.md#production-environment-production)
-
 ### Daily Development Operations [daily-dev](../development.md#daily-operations-of-development-environment-daily-dev)
+
+or
+
+### Production Environment [production](../README.md#production-environment-production)
 
 ---
 
@@ -82,7 +84,6 @@ We added the source (GitHub App) to Coolify Sources section in previous step. No
 - https://coolify.io/docs/knowledge-base/proxy/traefik/redirects
 - https://coolify.io/docs/knowledge-base/docker/compose
 - https://nextjs.org/docs/messages/next-image-unconfigured-localpatterns
-
 
 ## TODO: 
 - Add backup/restore documentation

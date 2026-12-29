@@ -88,7 +88,7 @@ Edit < payload-app-full-path >/.gitignore file . Add "*.db" at the end of file .
 < payload-app-full-path >/Dockerfile
 
 Original:
-https://github.com/payloadcms/payload/blob/v3.88.0/templates/website/Dockerfile
+https://github.com/payloadcms/payload/blob/v3.96.0/templates/website/Dockerfile
 
 Changed:
 https://github.com/rgucluer/cpm-cms/blob/main/Dockerfile
@@ -98,14 +98,14 @@ https://github.com/rgucluer/cpm-cms/blob/main/Dockerfile
 < payload-app-full-path >/docker-compose.yml
 
 Original:
-https://github.com/payloadcms/payload/blob/v3.88.0/templates/website/docker-compose.yml
+https://github.com/payloadcms/payload/blob/v3.96.0/templates/website/docker-compose.yml
 
 Changed:
 https://github.com/rgucluer/cpm-cms/blob/main/docker-compose.yml
 
 ---
 
-pnpm-lock.yaml is generated with `pnpm install` command or `corepack use pnpm@latest-11` command referencing package.json content. We will use this command in the next section. If error occurs after installing and removing npm packages apply steps in [frozen-lockfile](../troubleshoot/frozen-lockfile.md).
+pnpm-lock.yaml is generated with `pnpm install` command or `corepack use pnpm@latest-11` command, referencing package.json content. We will use this command in the next section. If error occurs after installing and removing npm packages apply steps in [frozen-lockfile](../troubleshoot/frozen-lockfile.md).
 
 ---
 
@@ -117,7 +117,7 @@ package.json
 Our previous actions make the following changes in package.json
 
 Original:
-https://github.com/payloadcms/payload/blob/v3.88.0/templates/website/package.json
+https://github.com/payloadcms/payload/blob/v3.96.0/templates/website/package.json
 
 Changed:
 https://github.com/rgucluer/cpm-cms/blob/main/package.json

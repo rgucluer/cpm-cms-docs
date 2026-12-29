@@ -8,6 +8,8 @@ cpm-cms-docs is the documentation on how to implement Payload CMS on a Coolify i
 
 ## Production Environment [production](docs/production.md)
 
+## Variables [variables](docs/variables.md)
+
 ## LICENSE
 Copyright 2026 Recep GÜÇLÜER `rgucluer@gmail.com`
 

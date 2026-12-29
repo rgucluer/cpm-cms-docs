@@ -23,7 +23,7 @@ https://coolify.io/docs/knowledge-base/proxy/traefik/wildcard-certs
 
 - Coolify Web UI 
   - Settings -> General
-    - URL: https://coolify.< prod-domain-name >
+    - URL: https://coolify.< domain-name >
     - Name: coolify-vps
     - Redirect HTTP to HTTPS: Enabled
     - Instance Timezone: UTC
@@ -34,7 +34,7 @@ https://coolify.io/docs/knowledge-base/proxy/traefik/wildcard-certs
 
 ### Set DNS Servers
 
-- Settings -> Advanced
+- Coolify UI -> Settings -> Advanced
   - DNS Validation
     - DNS Validation: Disabled
   - Custom DNS Servers:
@@ -43,7 +43,6 @@ https://coolify.io/docs/knowledge-base/proxy/traefik/wildcard-certs
   - API and MCP
     - Allowed IPs for API Access
       - `< vps-ip-address >`
-      - seperated with a comma
     - API Access: Enabled
     - MCP Server: Disabled
   - DNS Validation
@@ -51,28 +50,31 @@ https://coolify.io/docs/knowledge-base/proxy/traefik/wildcard-certs
   - Interface and telemetry
     - Navigation: SPA navigation
     - Choose the others as you wish
+
 ---
 
 ### Setup General Settings for the Virtual Private Server
 - Coolify Web User Interface:
-  - Servers -> < vps-server-name > -> General -> Connection
-    - Name: < vps-server-name >  (initial value: localhost)
-      - server1
-    - IP Address/Domain: host.docker.internal
-    - SSH user: root
-    - Port: < vps-ssh-port > ( default: 22 )
-    - Server timezone: Select your timezone
-    - Wildcard Domain: `https://< prod-domain-name >`
-    - Save changes
-  - Actions -> Start/Restart Proxy
-    - Confirm ... Restart Proxy
-  - Wait a few minutes, and close the "Proxy Startup Logs" form.
-  - Refresh Page
+  - Servers -> localhost or < vps-server-name >
+    - General -> Connection
+      - Name: < vps-server-name >  (initial value: localhost)
+        - server1
+      - IP Address/Domain: host.docker.internal
+      - SSH user: root
+      - Port: < vps-ssh-port > ( default: 22 )
+      - Server timezone: Select your timezone
+      - Wildcard Domain: https://< domain-name >
+      - Save changes
+    - Proxy
+      - Restart Proxy
+        - Confirm ... Restart Proxy
+      - Wait a few minutes, and close the "Proxy Startup Logs" form.
+      - Refresh Page
 
 ### Setup Sentinel for the Virtual Private Server
 - Servers -> < servername > -> Sentinel
   - Connection -> Coolify URL
-    - https://coolify.< prod-domain-name >
+    - https://coolify.< domain-name >
     - Click Sync button if Sentinel is out of Sync
 
 ---
@@ -105,8 +107,8 @@ Enter a password you choose twice. This will save your traefik user name and enc
       - Certificate resolver: letsencrypt
     - Traefik configuration
       - Add or modify the following sections: 
-        - Remove section networks if exists
-        - Remove section services.traefik.networks if exists
+        - Remove section `networks` if exists
+        - Remove section `services.traefik.networks` if exists
         - `.....` represents the ommited sections 
         - < variable-inside > Enter the value of the variable without the angle brackets .
         - Get values from your DNS Provider
@@ -135,7 +137,7 @@ services:
     security_opt:
       - 'no-new-privileges=true'
     healthcheck:
-      test: 'wget -qO- https://traefik.< prod-domain-name >/ping || exit 1'
+      test: 'wget -qO- https://traefik.< domain-name >/ping || exit 1'
       interval: 10s
       timeout: 4s
       retries: 5
@@ -152,7 +154,7 @@ services:
     command:
       - '--global.checkNewVersion=true'
       - '--ping=true'
-      - '--ping.entrypoint=https'
+      - '--ping.entryPoint=https'
       - '--ping.terminatingStatusCode=204'
       - '--api.dashboard=true'
       - '--api.insecure=false'
@@ -219,7 +221,7 @@ http:
         - https
       middlewares:
         - content-type
-      rule: 'Host(`traefik.< prod-domain-name >`)&&PathPrefix(`/ping`)'
+      rule: 'Host(`traefik.< domain-name >`)&&PathPrefix(`/ping`)'
       service: ping@internal
       tls:
         certResolver: letsencrypt
@@ -230,40 +232,41 @@ http:
         - authentication
         - content-type
         - gzip
-      rule: 'Host(`traefik.< prod-domain-name >`)&&(PathPrefix(`/api`)||PathPrefix(`/dashboard`))'
+      rule: 'Host(`traefik.< domain-name >`)&&(PathPrefix(`/api`)||PathPrefix(`/dashboard`))'
       service: api@internal
       tls:
         certResolver: letsencrypt
         domains:
           -
-            main: < prod-domain-name >
+            main: < domain-name >
             sans:
-              - '*.< prod-domain-name >'
+              - '*.< domain-name >'
 ```
 
 - Change basicAuth.users value with your traefik user and encrypted password
-- Change < prod-domain-name > with yours
+- Change < domain-name > with yours
 - Save
 - Close Form
-- Actions -> Restart Proxy
-  - Confirm ... -> Restart Proxy
-  - Wait for the process to start ...
-    - "Successfully started coolify-proxy."
-    - Close Proxy Startup Logs
-    - Refresh the page
+- Servers -> < servername > -> Proxy -> Configuration
+  - Restart Proxy
+    - Confirm ... -> Restart Proxy
+    - Wait for the process to start ...
+      - "Successfully started coolify-proxy."
+      - Close Proxy Startup Logs
+      - Refresh the page
 
 ---
 
-### Check https://coolify.< prod-domain-name >
+### Check https://coolify.< domain-name >
 
 - Login
 - Change your password
 
-Check https://traefik.< prod-domain-name >/ping
+Check https://traefik.< domain-name >/ping
 
 If it returns "OK", Traefik ping is OK .
 
-https://traefik.< prod-domain-name >/dashboard/
+https://traefik.< domain-name >/dashboard/
 
 Please enter the last `/` (forward-slash) to the URL, it is important.
 
@@ -277,6 +280,8 @@ Asks for username and password. Enter username & password you created during "Tr
 
 ### Continue with : Send e-mail with Resend [coolify/coolify-email-resend](../install-cpm-cms-prod.md#send-e-mail-with-resend-coolifycoolify-email-resend)
 
+---
+
 ## References
 - https://coolify.io/docs/knowledge-base/server/firewall
 
@@ -287,7 +292,7 @@ Asks for username and password. Enter username & password you created during "Tr
   - Open port 8000 on VM/VPS
     - Browse to http://<vps-ip-address>:8000
       - Continue setup
-      - Change password after a successsfull login via domain name.
+      - Change password after a successfull login via domain name.
   - Start Proxy
 
 - After successful login via domain name, you can close the ports
@@ -295,7 +300,7 @@ Asks for username and password. Enter username & password you created during "Tr
   - 6001
   - 6002
 
-### Error: ssh: connect to host < servername >.< dev-domain-name > port 22: Connection refused
+### Error: ssh: connect to host < servername >.< domain-name > port 22: Connection refused
 - Coolify Web User Interface:
   - Servers -> < servername > -> Configuration -> General -> General
     - IP Address/Domain: Change value as below

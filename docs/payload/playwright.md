@@ -1,7 +1,7 @@
 ## Install Playwright
 
 ```bash
-$ cd < workspace-full-path >/payload-app
+$ cd < payload-app-full-path >
 ```
 
 ```bash

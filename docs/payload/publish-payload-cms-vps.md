@@ -6,7 +6,7 @@
 
 ## Coolify - Add a new Project
 
-- Coolify UI -> Projects
+- Coolify Web UI -> Projects
   - New Project
     - Name: cpm-cms
     - Description: Payload template (website) for Coolify
@@ -24,6 +24,10 @@ https://git-scm.com/cheat-sheet
 
 On Developer PC
 
+```bash
+cd < payload-app-full-path >
+```
+
 Commit all changes. Working tree must be clean.
 ```bash
 $ git status
@@ -37,7 +41,7 @@ nothing to commit, working tree clean
 Merge dev branch to main branch
 
 ```bash
-$ cd < workspace-full-path >/payload-app
+$ cd < payload-app-full-path >
 ```
 
 ```bash
@@ -64,6 +68,8 @@ $ git commit
 $ git push origin main
 ```
 
+Check the git repository for status.
+
 Delete already merged dev branch
 ```bash
 $ git branch -D dev
@@ -82,17 +88,25 @@ $ git push origin --delete dev
 
 ## Deploy / Redeploy Payload Application
 - !ATTENTION! Deploy operation will DELETE all content. 
-- TODO: Implement Backup/Restore operations before/after deployment.
-- Coolify UI on VPS (https://coolify.< domain-name >)
+  - TODO: Implement Backup/Restore operations before/after deployment.
+- Coolify UI 
   - Projects : < coolify-project-name > -> Applications : < coolify-application-name >
-    - ( cpm-cms -> payload )
     - Stop service if it is already running. 
     - Reload Compose
     - Actions -> Deploy (without cache)
   - Wait until the message "Container payload-... Started"
-    - Click debug icon for more build information
-  - Check the green label above, if it stays green "Running(healthy) for a couple of ten seconds...
-  - After deployment, pnpm will build Payload CMS. It takes time (3 - 4 minutes).
+    - Click `View->Debug Logs` for more build information
+  - Check the green label above, if it stays green `Running(healthy)` for a couple of ten seconds...
+  - After deployment, node will build Payload CMS. It takes time (3 - 4 minutes).
+    - Unselect View -> Debug logs
+    - Select View -> Debug logs
+```bash
+▲ Next.js 16.3.3
+- Local:         http://localhost:3000
+- Network:       http://0.0.0.0:3000
+✓ Ready in 0ms
+✓ Running next.config took 2ms 
+```
 
 ## Check the Application
 - Check `https://www.< prod-domain-name >`
@@ -105,9 +119,9 @@ $ git push origin --delete dev
   - Click "Seed your database", wait ...
     - If successful we get the `Database seeded! You can now visit your website` message.
       - Or just a "done" prompt right of "Seed your database" link.
-    - If process fails check for file permissions and ownership in payload service container. For more information read troubleshooting below.
+    - If process fails , read troubleshooting below.
 
-- Visit `https://www.< prod-domain-name >`
+- Visit `https://www.< dev-domain-name >` , or click "visit your website" link
 
 - Page renders with images.
 
@@ -150,11 +164,12 @@ $ git push origin --delete dev
 ### Error after checking "Make it publicly available"
 Bind for 0.0.0.0:27017 failed: port is already allocated
 
-- Coolify UI -> Projects -> payload (production)
-  - Configuration -> Traefik (Coolify Proxy)
-    - Remove 27017 port from ports
-    - Save
-  - Restart Proxy
+- Coolify UI -> Servers -> < servername >
+  - Proxy -> Configuration
+    - Traefik configuration
+      - Remove 27017 port from `services.traefik.ports`
+      - Save changes
+    - Restart Proxy
 
 ### Error: #1 [internal] load local bake definitions
 

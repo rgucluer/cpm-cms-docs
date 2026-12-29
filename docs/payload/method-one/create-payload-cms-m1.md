@@ -1,4 +1,4 @@
-## Create a Payload CMS Application
+# Create a Payload CMS Application
 
 ## Method One:
 If you are creating a new Payload CMS application, and did not committed to a git repository yet, use this method.
@@ -9,7 +9,7 @@ If you are creating a new Payload CMS application, and did not committed to a gi
 
 ### Install npm packages & build the project [nextjs/install-npm-packs-build](../../nextjs/install-npm-packs-build.md)
 
-### Create a new private respository on GitHub [External: Github creating-a-new-repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) 
+### Create a new private respository on GitHub [External: Github creating-a-new-repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
 
 ### git push to main branch [payload/method-one/git-push-to-main-branch](git-push-to-main-branch.md)
 

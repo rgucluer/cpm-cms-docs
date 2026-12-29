@@ -26,18 +26,16 @@
           - After you store the API key to a safe place Click Done
 
 - Coolify Settings -> Email
-  - From Name: John Doe
-  - From Address: info@contact.< domain-name >
-  - Resend
-    - API Key: Enter the API Key we created at the previous step
-    - Resend delivery: Enabled
-  - Save changes
-  - Resend
+  - Email delivery: Resend
+    - Resend API Key: Enter the API Key we created at the previous step
+    - From Name: John Doe
+    - From Address: info@contact.< domain-name >
+    - Save changes
     - Click `Send Test` button
       - Enter Recipient address and hit Send Email
         - "Success , Test Email sent." notification appears.
 
-- Coolify UI -> Manage -> Notifications -> Email
+- Coolify UI -> Notifications -> Email
   - Email delivery
     - Email service: Use system-wide settings
   - Notification Events:
@@ -48,13 +46,13 @@
 
 For Development Installation:
 
-### Continue with : Create a snapshot of the virtual machine [coolify/create-snapshot.md](../install-cpm-cms-dev.md#create-a-snapshot-of-the-virtual-machine-coolifycreate-snapshot)
+### Continue with : Create a snapshot of the virtual machine [coolify/create-snapshot](../install-cpm-cms-dev.md#create-a-snapshot-of-the-virtual-machine-coolifycreate-snapshot)
 
 ---
 
 For Production Installation:
 
-### Create a Payload CMS Application from a private git repository [payload/publish-payload-cms-vps.md](../install-cpm-cms-dev.md#create-a-payload-cms-application-from-a-private-git-repository-payloadpublish-payload-app)
+### Create a Payload CMS Application from a private git repository [payload/publish-payload-cms-vps](../install-cpm-cms-prod.md#create-a-payload-cms-application-from-a-private-git-repository-payloadpublish-payload-cms-vps)
 
 ---
 

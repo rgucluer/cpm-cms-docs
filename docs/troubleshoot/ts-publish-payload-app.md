@@ -14,11 +14,10 @@ Error code: 0
 Location: /var/www/html/app/Traits/ExecuteRemoteCommand.php:242
 
 ```
-- [Apply troubleshoot/frozen-lockfile](../troubleshoot/frozen-lockfile.md) 
+- [Apply troubleshoot/frozen-lockfile](./frozen-lockfile.md) 
 
 ### Payload does not render images
-- In progress
-- Apply [troubleshoot/render-images](../troubleshoot/render-images.md) 
+- Apply [troubleshoot/render-images](./render-images.md) 
 
 ### Deployment Error [ERR_PNPM_IGNORED_BUILDS]
 

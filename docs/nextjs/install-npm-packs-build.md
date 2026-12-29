@@ -15,11 +15,15 @@ $ corepack enable
 $ corepack enable pnpm && corepack use pnpm@latest-11
 ```
 
+You may need to run `pnpm approve-builds` command to pick which dependencies should be allowed to run scripts.
+
 ```bash
 $ pnpm install
 ```
 
 ### Run application in development mode
+
+Payload service must be stopped or non existing on Virtual Machine before the following command
 
 ```bash
 $ pnpm dev
@@ -30,11 +34,12 @@ This command uses the .env file for environment variables. When we use Coolify i
 Wait for results ...
 
 ```bash
-▲ Next.js 16.2.6 (Turbopack)
+▲ Next.js 16.3.3 (Turbopack)
 - Local:        http://localhost:3000
 - Network:      http://< dev-pc-local-ip >:3000
 - Environments: .env
-✓ Ready in 322ms
+✓ Ready in 280ms
+✓ Running next.config.ts took 43ms
 - Experiments (use with caution):
   ⨯ turbopackServerFastRefresh
   ✓ webpackMemoryOptimizations

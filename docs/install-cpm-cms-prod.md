@@ -1,4 +1,4 @@
-## Install Production Environment
+## Install Payload Production Environment
 
 We already created a git repository. We will use it.
 
@@ -19,7 +19,7 @@ Create a snapshot of the Virtual Private Server
 
 ### Create a Payload CMS Application from a private git repository [payload/publish-payload-cms-vps](payload/publish-payload-cms-vps.md#publish-payload-cms-on-a-virtual-private-server)
 
-- For cpm-cms , git repository is https://github.com/rgucluer/cpm-cms
+### Setup e-mail provider for Payload CMS [payload/set-email](payload/set-email.md)
 
 ---
 

@@ -69,7 +69,7 @@ https://coolify.io/docs/knowledge-base/proxy/traefik/wildcard-certs
     - Server timezone: Select your timezone
     - Wildcard Domain: https://< dev-domain-name >
     - Save changes
-  - Servers -> devserver1 -> Proxy
+  - Servers -> < servername > -> Proxy -> Configuration
     - Restart Proxy
       - Confirm ... Restart Proxy
       - Wait a few minutes, and close the "Proxy Startup Logs" form.
@@ -249,12 +249,13 @@ http:
 - Change < dev-domain-name > with yours
 - Save
 - Close Form
-- Actions -> Restart Proxy
-  - Confirm ... -> Restart Proxy
-  - Wait for the process to start ...
-    - "Successfully started coolify-proxy."
-    - Close Proxy Startup Logs
-    - Refresh the page
+- Servers -> < servername > -> Proxy -> Configuration
+  - Restart Proxy
+    - Confirm ... -> Restart Proxy
+    - Wait for the process to start ...
+      - "Successfully started coolify-proxy."
+      - Close Proxy Startup Logs
+      - Refresh the page
 
 ---
 

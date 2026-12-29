@@ -32,9 +32,9 @@ $ nano /etc/hosts
 ```
 
 ```bash
-127.0.1.1 www.< prod-domain-name >
-127.0.1.1 traefik.< prod-domain-name > coolify.< prod-domain-name >
-127.0.1.1 < servername >.< prod-domain-name > < prod-domain-name > < servername >
+127.0.1.1 www.< domain-name >
+127.0.1.1 traefik.< domain-name > coolify.< domain-name >
+127.0.1.1 < servername >.< domain-name > < domain-name > < servername >
 127.0.0.1 localhost
 .....
 ```
