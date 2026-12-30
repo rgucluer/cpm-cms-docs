@@ -111,9 +111,9 @@ Enter a password you choose twice. This will save your traefik user name and enc
       - Certificate resolver: letsencrypt
     - Traefik configuration
       - Add or modify the following sections: 
-        - Remove section networks if exists
-        - Remove section services.traefik.networks if exists
-        - ( ..... represents the ommited sections )
+        - Remove section `networks` if exists
+        - Remove section `services.traefik.networks` if exists
+        - ( `.....` represents the ommited sections )
         - < variable-inside > Enter the value of the variable without the angle brackets .
         - Get values from your DNS Provider
           - For detailed information please read
@@ -194,6 +194,8 @@ services:
       - traefik.enable=true
       - coolify.managed=true
       - coolify.proxy=true
+    traefik-logrotate:
+    .....
 ```  
 
 Save Changes
@@ -280,7 +282,7 @@ Asks for username and password. Enter username & password you created during "Tr
 
 ---
 
-### Continue with : Send e-mail with Resend [coolify/coolify-email-resend.md](../install-cpm-cms-dev.md#send-e-mail-with-resend-coolifycoolify-email-resend)
+### Continue with : Send e-mail with Resend [coolify/coolify-email-resend](../install-cpm-cms-dev.md#send-e-mail-with-resend-coolifycoolify-email-resend)
 
 ---
 
@@ -294,7 +296,7 @@ Asks for username and password. Enter username & password you created during "Tr
   - Open port 8000 on VM/VPS
     - Browse to http://<vps-ip-address>:8000
       - Continue setup
-      - Change password after a successsfull login via domain name.
+      - Change password after a successfull login via domain name.
   - Start Proxy
 - After successful login via domain name, you can close the ports
   - 8000
@@ -302,7 +304,6 @@ Asks for username and password. Enter username & password you created during "Tr
   - 6002
 
 ### Error: ssh: connect to host < dev-domain-name > port 22: Connection refused
-
 - Coolify Web User Interface:
   - Servers -> < servername > -> Configuration -> General -> General
     - IP Address/Domain: Change value as below
